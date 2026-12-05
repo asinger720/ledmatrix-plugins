@@ -120,6 +120,10 @@ class BeachScene:
                 "ph": rng.uniform(0, 6.28),
             })
 
+        # Countdown overlay, set by the plugin: a list of lines, each a list of
+        # (text, color) pieces drawn side by side with a space between.
+        self.overlay = []
+
         self._build_static()
 
     # ------------------------------------------------------------ static
@@ -267,6 +271,19 @@ class BeachScene:
         # ---- palm tree
         if self.show_palm:
             self._palm(draw, t)
+
+        # ---- countdown text in the sky
+        if self.overlay:
+            from countdown import draw_text, text_width
+            y = 2 if len(self.overlay) == 1 else 1
+            space = 3
+            for line in self.overlay:
+                total = sum(text_width(tx) for tx, _ in line) + space * (len(line) - 1)
+                x = (dw - total) // 2
+                for tx, color in line:
+                    draw_text(frame, tx, x, y, color)
+                    x += text_width(tx) + space
+                y += 7
 
         if self.scale > 1 or frame.size != (self.width, self.height):
             frame = frame.resize((self.dw * self.scale, self.dh * self.scale), Image.NEAREST)

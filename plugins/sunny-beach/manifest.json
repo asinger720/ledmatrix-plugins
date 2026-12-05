@@ -1,9 +1,9 @@
 {
   "id": "sunny-beach",
   "name": "Sunny Beach",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Adam",
-  "description": "Animated beach on a sunny day: rolling waves, drifting clouds, gulls, palm tree and umbrella",
+  "description": "Animated beach on a sunny day: rolling waves, drifting clouds, gulls, palm tree and umbrella, with an optional vacation countdown in the sky",
   "entry_point": "manager.py",
   "class_name": "SunnyBeachPlugin",
   "category": "art",
@@ -17,6 +17,12 @@
     "sunny-beach"
   ],
   "versions": [
+    {
+      "version": "1.1.0",
+      "released": "2026-12-05",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "Optional countdown in the sky (\"VACATION IN 23 DAYS\"), with hours and minutes on the last day and a message on the day you leave."
+    },
     {
       "version": "1.0.0",
       "released": "2026-12-05",
