@@ -1,0 +1,22 @@
+{
+  "id": "astronaut-float",
+  "name": "Astronaut Float",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "A pixel-art astronaut floating through a parallax starfield with drifting planets and shooting stars.",
+  "entry_point": "manager.py",
+  "class_name": "AstronautFloatPlugin",
+  "category": "art",
+  "tags": ["animation", "space", "art", "ambient"],
+  "display_modes": ["astronaut-float"],
+  "config_schema": "config_schema.json",
+  "compatible_versions": [">=2.0.0"],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-03",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ]
+}

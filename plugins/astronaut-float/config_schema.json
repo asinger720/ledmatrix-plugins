@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Astronaut Float Configuration",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable or disable this plugin"
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 600,
+      "description": "Seconds to show the astronaut in the rotation"
+    },
+    "speed": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.25,
+      "maximum": 3.0,
+      "description": "Animation speed (1.0 = normal drift)"
+    },
+    "fps": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 60,
+      "description": "Frames per second (lower it on a Pi Zero or older Pi)"
+    },
+    "accent_color": {
+      "type": "array",
+      "items": {"type": "integer", "minimum": 0, "maximum": 255},
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [255, 140, 20],
+      "description": "RGB color for the suit's boots and chest patch [R, G, B]"
+    },
+    "star_density": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.3,
+      "maximum": 3.0,
+      "description": "How many stars to draw (1.0 = normal)"
+    },
+    "show_planets": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the ringed planet and moon drifting by"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "sunny-beach",
+  "name": "Sunny Beach",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "Animated beach on a sunny day: rolling waves, drifting clouds, gulls, palm tree and umbrella",
+  "entry_point": "manager.py",
+  "class_name": "SunnyBeachPlugin",
+  "category": "art",
+  "tags": [
+    "animation",
+    "art",
+    "beach",
+    "ambient"
+  ],
+  "display_modes": [
+    "sunny-beach"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-05",
+      "ledmatrix_min_version": "2.0.0"
+    }
+  ],
+  "last_updated": "2026-12-05",
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ]
+}

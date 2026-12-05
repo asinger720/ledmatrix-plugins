@@ -1,0 +1,37 @@
+{
+  "id": "hoops-kid",
+  "name": "Hoops Kid",
+  "version": "2.0.0",
+  "author": "Adam",
+  "description": "A pixel-art full-court pickup game: two teams run end to end, pass, shoot twos and threes, make, miss and rebound, with a live score.",
+  "entry_point": "manager.py",
+  "class_name": "HoopsKidPlugin",
+  "category": "art",
+  "tags": [
+    "animation",
+    "basketball",
+    "sports",
+    "art"
+  ],
+  "display_modes": [
+    "hoops-kid"
+  ],
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ],
+  "versions": [
+    {
+      "version": "2.0.0",
+      "released": "2026-12-03",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "Full-court game: 2-on-2 (1-on-1 on 64px panels), passes, threes, misses and rebounds, two-team scoreboard. jersey_color still works as the home team color."
+    },
+    {
+      "version": "1.0.0",
+      "released": "2026-12-03",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ]
+}

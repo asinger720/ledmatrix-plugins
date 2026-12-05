@@ -1,0 +1,69 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-12-05",
+  "plugins": [
+    {
+      "id": "astronaut-float",
+      "name": "Astronaut Float",
+      "description": "A pixel-art astronaut floating through a parallax starfield with drifting planets and shooting stars.",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "space",
+        "art",
+        "ambient"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/astronaut-float",
+      "last_updated": "2026-12-05",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "hoops-kid",
+      "name": "Hoops Kid",
+      "description": "A pixel-art full-court pickup game: two teams run end to end, pass, shoot twos and threes, make, miss and rebound, with a live score.",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "basketball",
+        "sports",
+        "art"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/hoops-kid",
+      "last_updated": "2026-12-05",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "2.0.0",
+      "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "sunny-beach",
+      "name": "Sunny Beach",
+      "description": "Animated beach on a sunny day: rolling waves, drifting clouds, gulls, palm tree and umbrella",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "art",
+        "beach",
+        "ambient"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/sunny-beach",
+      "last_updated": "2026-12-05",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
+    }
+  ]
+}

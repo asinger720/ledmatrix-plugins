@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Sunny Beach Configuration",
+  "description": "Animated sunny beach with waves, clouds and gulls",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable or disable this plugin"
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 600,
+      "description": "Seconds in the rotation"
+    },
+    "speed": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.2,
+      "maximum": 3.0,
+      "description": "Animation speed (1.0 = a wave every 6.5 s)"
+    },
+    "fps": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 60,
+      "description": "Frame rate (drop to 15-20 on a Pi Zero 2 / Pi 3)"
+    },
+    "cloud_count": {
+      "type": "integer",
+      "default": 3,
+      "minimum": 0,
+      "maximum": 8,
+      "description": "Number of clouds"
+    },
+    "bird_count": {
+      "type": "integer",
+      "default": 3,
+      "minimum": 0,
+      "maximum": 8,
+      "description": "Number of gulls"
+    },
+    "show_palm": {
+      "type": "boolean",
+      "default": true,
+      "description": "Palm tree on the left"
+    },
+    "show_umbrella": {
+      "type": "boolean",
+      "default": true,
+      "description": "Beach umbrella and towel"
+    },
+    "show_boat": {
+      "type": "boolean",
+      "default": true,
+      "description": "Sailboat on the horizon"
+    },
+    "umbrella_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        230,
+        50,
+        60
+      ],
+      "description": "Umbrella stripe color [R, G, B]"
+    }
+  },
+  "required": [
+    "enabled"
+  ],
+  "additionalProperties": false
+}

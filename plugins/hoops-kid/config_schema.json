@@ -1,0 +1,112 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Hoops Kid Configuration",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable or disable this plugin"
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 600,
+      "description": "Seconds to show the astronaut in the rotation"
+    },
+    "speed": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.25,
+      "maximum": 3.0,
+      "description": "Game speed (1.0 = one trip down the court every 6 seconds)"
+    },
+    "fps": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 60,
+      "description": "Frames per second (lower it on a Pi Zero or older Pi)"
+    },
+    "home_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        30,
+        110,
+        230
+      ],
+      "description": "The kid's team jersey color [R, G, B]"
+    },
+    "away_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        220,
+        40,
+        45
+      ],
+      "description": "Other team's jersey color [R, G, B]"
+    },
+    "players_per_side": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "1",
+        "2"
+      ],
+      "default": "auto",
+      "description": "1 = 1-on-1, 2 = 2-on-2. Auto picks 2-on-2 on wide panels (128px+), 1-on-1 on 64px."
+    },
+    "hair_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        120,
+        75,
+        35
+      ],
+      "description": "The kid's hair color [R, G, B]"
+    },
+    "skin_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        255,
+        212,
+        178
+      ],
+      "description": "The kid's skin tone [R, G, B]"
+    },
+    "show_score": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the scoreboard at the top"
+    }
+  }
+}

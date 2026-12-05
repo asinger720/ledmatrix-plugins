@@ -1,0 +1,36 @@
+# LEDMatrix plugins
+
+Animated plugins for [ChuckBuilds LEDMatrix](https://github.com/ChuckBuilds/LEDMatrix).
+They're pure animation, with no network access or API keys, and work on any
+panel size (art is drawn for 32px-tall panels and doubled on 64px-tall ones).
+
+| Plugin | What it shows | Preview |
+|---|---|---|
+| [Astronaut Float](plugins/astronaut-float) | An astronaut drifting through parallax stars, with planets and shooting stars | ![](previews/astronaut-float.gif) |
+| [Hoops Kid](plugins/hoops-kid) | A full-court pickup game with passes, threes, rebounds and a live score | ![](previews/hoops-kid.gif) |
+| [Sunny Beach](plugins/sunny-beach) | Waves washing up the sand on a sunny day, with clouds, gulls, a palm tree and an umbrella | ![](previews/sunny-beach.gif) |
+
+## Install
+
+Copy a plugin folder into the Pi's LEDMatrix plugin directory and restart:
+
+```bash
+scp -r plugins/sunny-beach ledpi@ledpi:~/LEDMatrix/plugin-repos/
+ssh ledpi@ledpi "sudo systemctl restart ledmatrix"
+```
+
+Then enable it in the web UI and drag it into the rotation. Each plugin's own
+README lists its settings.
+
+`plugins.json` is a plugin registry in the same format as ChuckBuilds' own
+repo, so this repo can also be added as a plugin source in the web UI's
+Plugin Manager. That only works if the repo is public, because the Pi
+downloads it without signing in to GitHub.
+
+## Layout
+
+```
+plugins/<plugin-id>/   one folder per plugin (manifest.json, manager.py, scene renderer)
+plugins.json           registry listing every plugin and its folder
+previews/              128x32 preview GIFs
+```
