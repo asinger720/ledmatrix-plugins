@@ -18,9 +18,12 @@ When one of your teams is playing, Game Day takes over the panel:
    that game's big score. The final score and stats stay up for 10 minutes
    after the game ends.
 
-A second screen shows your **Yahoo Fantasy Football** matchup: both teams'
-points and projections and a win-probability bar, then your starters' points
-scroll by, with the opponent's top three.
+A second screen shows your **Yahoo Fantasy Basketball** matchup. In a
+head-to-head categories league (the usual for basketball) it shows how many
+categories each of you is winning, then scrolls each category's totals, green
+where you're ahead and red where you're behind (PTS 512-488, FG% .489-.471,
+TO 31-28...). In a points league it shows both teams' points and projections,
+then your starters' points. Set `fantasy_sport` to `nfl` for a football league.
 
 Scores and stats come from ESPN's free public data (no API key). Defaults:
 Knicks (NBA), Yankees (MLB), Jets and Giants (NFL).
@@ -36,7 +39,7 @@ Save Repository) and install **Game Day** from the Plugin Store. Then:
   logos.
 - Without their plugins, Game Day still works and draws its own scoreboard.
 
-## Yahoo Fantasy setup (once)
+## Yahoo Fantasy Basketball setup (once)
 
 1. Go to https://developer.yahoo.com/apps/create/ and create an app:
    - **Application type:** Installed Application
@@ -75,10 +78,11 @@ your league's web address).
 | use_chuckbuilds_scoreboard | true | Use ChuckBuilds' scoreboard look for the big score when installed |
 | fps | 30 | Frame rate |
 | fantasy_enabled | false | Show the Yahoo fantasy screen |
+| fantasy_sport | nba | `nba` for fantasy basketball, `nfl` for football |
 | yahoo_client_id / yahoo_client_secret | | Your Yahoo app's keys (stored as secrets) |
 | yahoo_auth_code | | One-time sign-in code |
 | yahoo_league_id | | Only if you're in several leagues |
-| fantasy_refresh_seconds | 120 | Fantasy update interval (60 s while your NFL team plays) |
+| fantasy_refresh_seconds | 120 | Fantasy update interval (60 s while one of your teams in that sport plays) |
 
 ## How the ChuckBuilds link works
 

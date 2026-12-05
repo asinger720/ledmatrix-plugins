@@ -6,7 +6,8 @@ ChuckBuilds' own scoreboard plugin when it's installed, so their logo and
 layout updates carry over), then the score shrinks into a bar and the game's
 stats scroll beside it, then back to the big score. A score change jumps
 straight back to the big score. A second screen shows your Yahoo Fantasy
-Football matchup with your players' points.
+matchup (basketball by default): categories won and each category's totals,
+or points and your players' points in a points league.
 
 Data comes from ESPN's public scoreboard and box scores (no API key) and,
 for fantasy, Yahoo's Fantasy Sports API after a one-time sign-in.
@@ -90,8 +91,10 @@ class GameDayPlugin(BasePlugin):
         self.fantasy_enabled = bool(config.get("fantasy_enabled", False))
         self.fantasy_refresh = max(60.0, float(config.get("fantasy_refresh_seconds", 120)))
         token_path = self.root / "config" / "game-day-yahoo-token.json"
+        sport = str(config.get("fantasy_sport", "nba")).lower()
+        self.fantasy_sport = sport if sport in ("nba", "nfl") else "nba"
         self.yahoo = YahooFantasy(config.get("yahoo_client_id", ""), config.get("yahoo_client_secret", ""),
-                                  token_path, config.get("yahoo_league_id", ""))
+                                  token_path, config.get("yahoo_league_id", ""), self.fantasy_sport)
         self._yahoo_code = str(config.get("yahoo_auth_code", "") or "").strip()
         if self.fantasy_enabled and self.yahoo.configured and not self.yahoo.signed_in and not self._yahoo_code:
             self.logger.warning("Game Day: sign in to Yahoo by opening %s and pasting the code into "
@@ -182,8 +185,8 @@ class GameDayPlugin(BasePlugin):
                 self._yahoo_code = ""
         if not self.yahoo.signed_in:
             return
-        live_nfl = any(g.get("league") == "nfl" for g in self.games)
-        every = 60.0 if live_nfl else self.fantasy_refresh
+        live = any(g.get("league") == self.fantasy_sport for g in self.games)
+        every = 60.0 if live else self.fantasy_refresh
         if now - self._fantasy_at < every:
             return
         self._fantasy_at = now
@@ -299,6 +302,10 @@ class GameDayPlugin(BasePlugin):
 
     # ------------------------------------------------------------ fantasy
     def _fantasy_items(self, data):
+        if data.get("mode") == "categories":
+            role = {"W": "win", "L": "loss", "T": "tie"}
+            return [[(name, "name"), (str(mine), role[res]), ("-", "lbl"), (str(theirs), "opp")]
+                    for name, mine, theirs, res in data.get("cats") or []]
         items = []
         mine = sorted(data.get("my_players") or [], key=lambda p: -(p["points"] or 0))
         for p in mine:
@@ -313,7 +320,12 @@ class GameDayPlugin(BasePlugin):
         r = self._r()
         img = Image.new("RGB", (r.dw, r.dh))
         me, opp = data["me"], data["opp"]
-        mp, op = me.get("points") or 0.0, opp.get("points") or 0.0
+        cats = data.get("mode") == "categories"
+        if cats:
+            w, l, t = data.get("record") or (0, 0, 0)
+            mp, op = float(w), float(l)
+        else:
+            mp, op = me.get("points") or 0.0, opp.get("points") or 0.0
         lead = (80, 230, 110) if mp >= op else (255, 90, 80)
         half = r.dw // 2
         for i, (team, pts, col) in enumerate(((me, mp, lead), (opp, op, (200, 200, 210)))):
@@ -321,10 +333,13 @@ class GameDayPlugin(BasePlugin):
             name = "".join(ch for ch in team["name"].upper() if ch in pixfont.FONT)[:max(4, half // 4 - 1)]
             pixfont.draw(img, name, x0 + (half - pixfont.width(name)) // 2, 1,
                          ROLE_COLORS["fav"] if i == 0 else ROLE_COLORS["opp"])
-            s = "%.1f" % pts
+            s = "%d" % pts if cats else "%.1f" % pts
             sc = 2 if pixfont.width(s, 2) <= half - 2 else 1
             pixfont.draw(img, s, x0 + (half - pixfont.width(s, sc)) // 2, 9, col, sc)
-            proj = team.get("projected")
+            proj = None if cats else team.get("projected")
+            if cats and i == 0 and t:
+                tt = "%d TIED" % t
+                pixfont.draw(img, tt, (r.dw - pixfont.width(tt)) // 2, 21, (150, 150, 160))
             if proj is not None:
                 p = "PROJ %.0f" % proj
                 pixfont.draw(img, p, x0 + (half - pixfont.width(p)) // 2, 21, (130, 130, 145))
@@ -333,7 +348,7 @@ class GameDayPlugin(BasePlugin):
             filled = int(round((r.dw - 2) * max(0.0, min(1.0, wp))))
             for x in range(1, r.dw - 1):
                 img.putpixel((x, r.dh - 2), (60, 200, 90) if x - 1 < filled else (110, 40, 40))
-        if data.get("week") and r.dw >= 100:
+        if data.get("week") and r.dw >= 100 and not cats:
             wk = "WK %d" % data["week"]
             pixfont.draw(img, wk, (r.dw - pixfont.width(wk)) // 2, 9 if r.dw < 100 else 13, (90, 90, 105))
         return r._up(img)
@@ -341,8 +356,13 @@ class GameDayPlugin(BasePlugin):
     def _fantasy_bar_game(self, data):
         """Dress the matchup up as a 'game' so the shared bar/ticker code draws it."""
         me, opp = data["me"], data["opp"]
+        if data.get("mode") == "categories":
+            w, l, t = data.get("record") or (0, 0, 0)
+            a, b = w, l
+        else:
+            a, b = me.get("points") or 0, opp.get("points") or 0
         return {"league": "fantasy", "home_abbr": "", "away_abbr": "",
-                "away_score": "%.0f" % (me.get("points") or 0), "home_score": "%.0f" % (opp.get("points") or 0),
+                "away_score": "%.0f" % a, "home_score": "%.0f" % b,
                 "status_text": "WK %s" % (data.get("week") or "")}
 
     def _display_fantasy(self, force_clear):

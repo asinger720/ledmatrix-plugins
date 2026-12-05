@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
   "title": "Game Day Configuration",
-  "description": "Your teams' live games full screen, then shrunk with scrolling stats; plus your Yahoo fantasy matchup",
+  "description": "Your teams' live games full screen, then shrunk with scrolling stats; plus your Yahoo fantasy basketball matchup",
   "properties": {
     "enabled": {
       "type": "boolean",
@@ -105,7 +105,16 @@
     "fantasy_enabled": {
       "type": "boolean",
       "default": false,
-      "description": "Show your Yahoo Fantasy Football matchup as its own screen"
+      "description": "Show your Yahoo fantasy matchup as its own screen"
+    },
+    "fantasy_sport": {
+      "type": "string",
+      "enum": [
+        "nba",
+        "nfl"
+      ],
+      "default": "nba",
+      "description": "Which Yahoo fantasy sport: nba (basketball) or nfl (football)"
     },
     "yahoo_client_id": {
       "type": "string",
@@ -135,7 +144,7 @@
       "default": 120,
       "minimum": 60,
       "maximum": 3600,
-      "description": "How often to update fantasy scores (every 60 s while an NFL team of yours is playing)"
+      "description": "How often to update fantasy scores (every 60 s while one of your teams in that sport is playing)"
     }
   },
   "required": [

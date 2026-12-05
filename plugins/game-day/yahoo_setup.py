@@ -29,13 +29,23 @@ def main():
         pass
     cid = secrets.get("yahoo_client_id") or input("Yahoo Client ID: ").strip()
     sec = secrets.get("yahoo_client_secret") or input("Yahoo Client Secret: ").strip()
-    y = YahooFantasy(cid, sec, root / "config" / "game-day-yahoo-token.json")
+    sport = secrets.get("fantasy_sport") or "nba"
+    try:
+        sport = json.loads((root / "config" / "config.json").read_text()).get("game-day", {}).get("fantasy_sport", sport)
+    except Exception:
+        pass
+    y = YahooFantasy(cid, sec, root / "config" / "game-day-yahoo-token.json", game_code=sport)
     print("\n1. Open this link and approve access:\n\n   %s\n" % auth_url(cid))
     code = input("2. Paste the code Yahoo shows you: ").strip()
     y.exchange_code(requests, code)
     m = y.matchup(requests)
-    print("\nSigned in. Week %s: %s %.1f vs %s %.1f" % (m["week"], m["me"]["name"], m["me"]["points"] or 0,
-                                                       m["opp"]["name"], m["opp"]["points"] or 0))
+    if m["mode"] == "categories":
+        w, l, t = m["record"]
+        print("\nSigned in. Week %s: %s vs %s, categories %d-%d-%d" % (m["week"], m["me"]["name"],
+                                                                     m["opp"]["name"], w, l, t))
+    else:
+        print("\nSigned in. Week %s: %s %.1f vs %s %.1f" % (m["week"], m["me"]["name"], m["me"]["points"] or 0,
+                                                           m["opp"]["name"], m["opp"]["points"] or 0))
     print("Turn on fantasy_enabled in Game Day's settings if it isn't already.")
 
 

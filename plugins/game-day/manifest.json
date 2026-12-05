@@ -1,9 +1,9 @@
 {
   "id": "game-day",
   "name": "Game Day",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Adam",
-  "description": "Your teams' live NBA, MLB and NFL games: the score full screen (ChuckBuilds' look when installed), then shrunk with scrolling box-score stats. Plus your Yahoo fantasy football matchup.",
+  "description": "Your teams' live NBA, MLB and NFL games: the score full screen (ChuckBuilds' look when installed), then shrunk with scrolling box-score stats. Plus your Yahoo fantasy basketball matchup.",
   "entry_point": "manager.py",
   "class_name": "GameDayPlugin",
   "category": "sports",
@@ -26,6 +26,12 @@
     ">=2.0.0"
   ],
   "versions": [
+    {
+      "version": "1.1.0",
+      "released": "2026-12-05",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "Yahoo fantasy is now basketball by default (fantasy_sport setting; nfl still available), with head-to-head category leagues: categories won and each category's totals."
+    },
     {
       "version": "1.0.0",
       "released": "2026-12-05",

@@ -1,5 +1,9 @@
 """
-Yahoo Fantasy Football for Game Day.
+Yahoo Fantasy (basketball by default, football optional) for Game Day.
+
+Handles both head-to-head category leagues (the usual for basketball: the
+screen shows categories won, and each category's totals) and points leagues
+(team points, projections and each starter's points).
 
 Sign-in is Yahoo's OAuth 2 "out of band" flow, done once:
   1. Create an app at https://developer.yahoo.com/apps/ with Fantasy Sports
@@ -121,13 +125,15 @@ def parse_roster(roster_json):
 # ------------------------------------------------------------ client
 class YahooFantasy:
 
-    def __init__(self, client_id, client_secret, token_path, league_id=""):
+    def __init__(self, client_id, client_secret, token_path, league_id="", game_code="nba"):
         self.client_id = (client_id or "").strip()
         self.client_secret = (client_secret or "").strip()
         self.token_path = Path(token_path)
         self.league_id = str(league_id or "").strip()
         self.tok = self._load()
+        self.game_code = (game_code or "nba").strip().lower()
         self.team_key = None
+        self.settings = None
         self.last_error = None
 
     # --- token storage
@@ -206,36 +212,92 @@ class YahooFantasy:
     def _my_team_key(self, requests):
         if self.team_key:
             return self.team_key
-        j = self.get(requests, "users;use_login=1/games;game_keys=nfl/teams")
+        j = self.get(requests, "users;use_login=1/games;game_keys=%s/teams" % self.game_code)
         keys = [k for k in find(j, "team_key") if isinstance(k, str)]
         if self.league_id:
             keys = [k for k in keys if (".l.%s.t." % self.league_id) in k] or keys
         if not keys:
-            raise RuntimeError("No Yahoo NFL fantasy team found for this account")
+            raise RuntimeError("No Yahoo %s fantasy team found for this account" % self.game_code.upper())
         self.team_key = keys[-1]          # newest season is listed last
         return self.team_key
 
+    def _league_settings(self, requests, league_key):
+        """Scoring type and the stat categories, fetched once."""
+        if self.settings and self.settings.get("league_key") == league_key:
+            return self.settings
+        j = self.get(requests, "league/%s/settings" % league_key)
+        scoring = next((v for v in find(j, "scoring_type") if isinstance(v, str)), "head")
+        cats = []
+        for st in find(j, "stat"):
+            if isinstance(st, dict) and st.get("display_name") and str(st.get("stat_id", "")):
+                if str(st.get("is_only_display_stat", "0")) == "1":
+                    continue
+                if any(c["id"] == str(st["stat_id"]) for c in cats):
+                    continue
+                cats.append({"id": str(st["stat_id"]), "name": str(st["display_name"]).upper(),
+                             "low_wins": str(st.get("sort_order", "1")) == "0"})
+        self.settings = {"league_key": league_key, "scoring": scoring, "cats": cats}
+        return self.settings
+
     def matchup(self, requests):
-        """{'me','opp' (team dicts),'week','my_players','opp_players'}."""
+        """Your current matchup.
+
+        Always: 'me', 'opp' (team dicts), 'week', 'mode' ('categories' or 'points').
+        Categories: 'record' (wins, losses, ties) and 'cats' [(name, mine, theirs, 'W'/'L'/'T')].
+        Points: 'my_players' and 'opp_players' with each starter's points.
+        """
         tk = self._my_team_key(requests)
         league_key = tk.rsplit(".t.", 1)[0]
+        settings = self._league_settings(requests, league_key)
         sb = self.get(requests, "league/%s/scoreboard" % league_key)
         matchups, week = parse_matchups(sb)
         mine = None
-        for a, b in matchups:
-            if a["team_key"] == tk:
-                mine = (a, b)
-            elif b["team_key"] == tk:
-                mine = (b, a)
+        for m in find(sb, "matchup"):
+            teams = [parse_team(t) for t in find(m, "team") if isinstance(t, list)]
+            raw = [flatten(t) for t in find(m, "team") if isinstance(t, list)]
+            if len(teams) >= 2 and tk in (teams[0]["team_key"], teams[1]["team_key"]):
+                i = 0 if teams[0]["team_key"] == tk else 1
+                mine = (teams[i], teams[1 - i], raw[i], raw[1 - i], m)
+                break
         if mine is None:
-            raise RuntimeError("Couldn't find your matchup this week (bye week?)")
-        me, opp = mine
+            raise RuntimeError("Couldn't find your matchup this week")
+        me, opp, me_raw, opp_raw, m = mine
+        out = {"me": me, "opp": opp, "week": week,
+               "mode": "points" if "point" in settings["scoring"] else "categories"}
+        if out["mode"] == "categories":
+            def vals(raw):
+                d = {}
+                for st in find(raw.get("team_stats"), "stat"):
+                    if isinstance(st, dict) and "stat_id" in st:
+                        d[str(st["stat_id"])] = str(st.get("value", ""))
+                return d
+            mv, ov = vals(me_raw), vals(opp_raw)
+            winners = {}
+            for w in find(m, "stat_winner"):
+                if isinstance(w, dict):
+                    winners[str(w.get("stat_id"))] = "T" if str(w.get("is_tied", "0")) == "1" \
+                        else ("W" if w.get("winner_team_key") == tk else "L")
+            cats, rec = [], [0, 0, 0]
+            for c in settings["cats"]:
+                if c["id"] not in mv and c["id"] not in ov:
+                    continue
+                res = winners.get(c["id"])
+                if res is None:                         # work it out if Yahoo didn't say
+                    a, b = _total(mv.get(c["id"])), _total(ov.get(c["id"]))
+                    if a is None or b is None or a == b:
+                        res = "T"
+                    else:
+                        res = "W" if (a < b if c["low_wins"] else a > b) else "L"
+                rec["WLT".index(res)] += 1
+                cats.append((c["name"], mv.get(c["id"], "-"), ov.get(c["id"], "-"), res))
+            out["cats"], out["record"] = cats, tuple(rec)
+            return out
         wk = ";week=%d" % week if week else ""
-        out = {"me": me, "opp": opp, "week": week, "my_players": [], "opp_players": []}
+        out["my_players"], out["opp_players"] = [], []
         for who, team in (("my_players", me), ("opp_players", opp)):
             try:
                 ro = self.get(requests, "team/%s/roster%s/players/stats;type=week%s" % (team["team_key"], wk, wk))
-                out[who] = [p for p in parse_roster(ro) if p["slot"] not in ("BN", "IR", "IR+")]
+                out[who] = [p for p in parse_roster(ro) if p["slot"] not in ("BN", "IL", "IL+", "IR", "IR+")]
             except Exception as e:
                 log.debug("Yahoo roster for %s failed: %s", team["team_key"], e)
         return out
