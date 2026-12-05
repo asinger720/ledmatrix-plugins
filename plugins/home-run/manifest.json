@@ -1,7 +1,7 @@
 {
   "id": "home-run",
   "name": "Home Run",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Adam",
   "description": "A pitch, a home-run swing, and the camera following the ball to the wall as the outfielder leaps and misses, with crowd, fireworks and HOME RUN!",
   "entry_point": "manager.py",
@@ -21,6 +21,12 @@
     ">=2.0.0"
   ],
   "versions": [
+    {
+      "version": "1.1.0",
+      "released": "2026-12-05",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "Day and night: the game follows the real clock (day game from 7:00, lights on at 18:00 in your LEDMatrix timezone; both adjustable). New sky_mode setting can also alternate every at-bat or stay fixed on day or night."
+    },
     {
       "version": "1.0.0",
       "released": "2026-12-05",

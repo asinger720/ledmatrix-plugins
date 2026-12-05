@@ -8,6 +8,12 @@ access and no API keys.
 """
 
 import time
+from datetime import datetime
+
+try:
+    import pytz
+except ImportError:  # core ships pytz; without it the clock uses system time
+    pytz = None
 
 from src.plugin_system.base_plugin import BasePlugin
 from homerun_scene import HomeRunScene
@@ -35,7 +41,14 @@ class HomeRunPlugin(BasePlugin):
         self.batter_skin = tuple(config.get("batter_skin_color", [255, 212, 178]))
         self.fielding_color = tuple(config.get("fielding_color", [200, 40, 40]))
         self.fielding_jersey = tuple(config.get("fielding_jersey_color", [175, 178, 190]))
-        self.night = bool(config.get("night_game", True))
+        mode = config.get("sky_mode")
+        if mode not in ("alternate", "clock", "day", "night"):
+            # default: follow the real time of day
+            mode = "clock"
+        self.sky_mode = mode
+        self.day_start = int(config.get("day_start_hour", 7)) % 24
+        self.night_start = int(config.get("night_start_hour", 18)) % 24
+        self._clock_checked = 0.0
         self.show_fireworks = bool(config.get("show_fireworks", True))
         self.show_text = bool(config.get("show_text", True))
         self.scene = None  # rebuild with the new settings on the next frame
@@ -51,10 +64,28 @@ class HomeRunPlugin(BasePlugin):
                 size[0], size[1], speed=self.speed,
                 batter_color=self.batter_color, batter_pants=self.batter_pants,
                 batter_skin=self.batter_skin, fielding_color=self.fielding_color,
-                fielding_jersey=self.fielding_jersey, night=self.night,
+                fielding_jersey=self.fielding_jersey,
+                sky_mode="day" if self.sky_mode == "clock" else self.sky_mode,
                 show_fireworks=self.show_fireworks, show_text=self.show_text)
+            self._clock_checked = 0.0
             self._scene_size = size
         return self.scene
+
+    def _now(self):
+        """Current time in the LEDMatrix timezone (system time as a fallback)."""
+        try:
+            cm = getattr(self.plugin_manager, "config_manager", None)
+            tz = cm.get_timezone() if cm else None
+            if tz and pytz is not None:
+                return datetime.now(pytz.timezone(tz))
+        except Exception:
+            pass
+        return datetime.now()
+
+    def _is_daytime(self, hour):
+        if self.day_start <= self.night_start:
+            return self.day_start <= hour < self.night_start
+        return hour >= self.day_start or hour < self.night_start
 
     def update(self):
         pass  # nothing to fetch
@@ -65,7 +96,11 @@ class HomeRunPlugin(BasePlugin):
             if not force_clear and now - self._last_frame < 1.0 / self.fps:
                 return
             self._last_frame = now
-            self.display_manager.image = self._get_scene().render(now - self._start)
+            scene = self._get_scene()
+            if self.sky_mode == "clock" and now - self._clock_checked > 30:
+                self._clock_checked = now
+                scene.sky_mode = "day" if self._is_daytime(self._now().hour) else "night"
+            self.display_manager.image = scene.render(now - self._start)
             self.display_manager.update_display()
         except Exception:
             self.logger.exception("Home Run render failed")

@@ -110,10 +110,30 @@
       ],
       "description": "Fielding team's jersey color [R, G, B]"
     },
-    "night_game": {
-      "type": "boolean",
-      "default": true,
-      "description": "Night game under the lights (off = day game)"
+    "sky_mode": {
+      "type": "string",
+      "enum": [
+        "clock",
+        "alternate",
+        "day",
+        "night"
+      ],
+      "default": "clock",
+      "description": "clock = day game in the daytime, night game under the lights after dark; alternate = day, then night, every other at-bat; day / night = always that"
+    },
+    "day_start_hour": {
+      "type": "integer",
+      "default": 7,
+      "minimum": 0,
+      "maximum": 23,
+      "description": "clock mode: hour (0-23) the day game starts"
+    },
+    "night_start_hour": {
+      "type": "integer",
+      "default": 18,
+      "minimum": 0,
+      "maximum": 23,
+      "description": "clock mode: hour (0-23) the lights come on"
     },
     "show_fireworks": {
       "type": "boolean",

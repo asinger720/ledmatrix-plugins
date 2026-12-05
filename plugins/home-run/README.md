@@ -33,7 +33,9 @@ Then enable **Home Run** in the web UI and drag it into the rotation.
 | batter_skin_color | [255,212,178] | Batter's skin tone |
 | fielding_color | [200,40,40] | Fielding team's caps and trim |
 | fielding_jersey_color | [175,178,190] | Fielding team's jerseys |
-| night_game | true | Night game under the lights, or a day game |
+| sky_mode | clock | `clock`: day game in the daytime, night game after dark (LEDMatrix timezone). `alternate`: day, then night, every other at-bat. `day` / `night`: always that |
+| day_start_hour | 7 | Clock mode: hour the day game starts |
+| night_start_hour | 18 | Clock mode: hour the lights come on |
 | show_fireworks | true | Fireworks after the home run |
 | show_text | true | HOME RUN! flash |
 

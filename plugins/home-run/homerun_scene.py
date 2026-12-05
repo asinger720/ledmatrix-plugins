@@ -214,13 +214,17 @@ class HomeRunScene:
                  batter_color=(20, 40, 100), batter_pants=(235, 235, 240),
                  batter_skin=(255, 212, 178),
                  fielding_color=(200, 40, 40), fielding_jersey=(175, 178, 190),
-                 night=True, show_fireworks=True, show_text=True):
+                 night=True, show_fireworks=True, show_text=True, sky_mode=None):
         self.w, self.h = width, height
         self.k = max(1, height // 32)
         self.dw = math.ceil(width / self.k)
         self.dh = math.ceil(height / self.k)
         self.speed = max(0.1, float(speed))
-        self.night = night
+        # sky_mode: "alternate" (day, then night, each at-bat), "day", "night".
+        # The plugin can also flip self.sky_mode between "day"/"night" itself
+        # (its "clock" setting follows the real time of day).
+        self.sky_mode = sky_mode or ("night" if night else "day")
+        self.night = self.sky_mode == "night"
         self.show_fireworks = show_fireworks
         self.show_text = show_text
 
@@ -387,7 +391,12 @@ class HomeRunScene:
 
     # ------------------------------------------------------------- render
     def render(self, t):
-        t = (t * self.speed) % CYCLE
+        t = t * self.speed
+        if self.sky_mode == "alternate":
+            self.night = int(t // CYCLE) % 2 == 1
+        else:
+            self.night = self.sky_mode == "night"
+        t = t % CYCLE
         g = self.ground
 
         # ---- ball position (world)
