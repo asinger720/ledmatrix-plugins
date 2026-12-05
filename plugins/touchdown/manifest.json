@@ -1,0 +1,31 @@
+{
+  "id": "touchdown",
+  "name": "Touchdown",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "A football play from the 35 that goes the distance, a deep pass or a run, with missed tackles, the ref's signal, a spike, the crowd and fireworks.",
+  "entry_point": "manager.py",
+  "class_name": "TouchdownPlugin",
+  "category": "art",
+  "tags": [
+    "animation",
+    "football",
+    "sports",
+    "art"
+  ],
+  "display_modes": [
+    "touchdown"
+  ],
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-05",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Touchdown Configuration",
+  "description": "Animated football play that goes the distance",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable or disable this plugin"
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 36,
+      "minimum": 5,
+      "maximum": 600,
+      "description": "Seconds in the rotation (36 = three plays at speed 1.0)"
+    },
+    "speed": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.3,
+      "maximum": 3.0,
+      "description": "Animation speed (1.0 = one play every 12 s)"
+    },
+    "fps": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 60,
+      "description": "Frame rate (drop to 15-20 on a Pi Zero 2 / Pi 3)"
+    },
+    "play_type": {
+      "type": "string",
+      "enum": [
+        "mix",
+        "pass",
+        "run"
+      ],
+      "default": "mix",
+      "description": "mix = a random mix of passes and runs; pass / run = always that"
+    },
+    "offense_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        30,
+        90,
+        200
+      ],
+      "description": "Scoring team's helmet and jersey color [R, G, B]"
+    },
+    "offense_pants_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        235,
+        235,
+        240
+      ],
+      "description": "Scoring team's pants color [R, G, B]"
+    },
+    "defense_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        200,
+        40,
+        45
+      ],
+      "description": "Defense's helmet and jersey color [R, G, B]"
+    },
+    "defense_pants_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        235,
+        235,
+        240
+      ],
+      "description": "Defense's pants color [R, G, B]"
+    },
+    "scorer_skin_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        255,
+        212,
+        178
+      ],
+      "description": "Skin tone of the player who scores [R, G, B]"
+    },
+    "sky_mode": {
+      "type": "string",
+      "enum": [
+        "clock",
+        "alternate",
+        "day",
+        "night"
+      ],
+      "default": "clock",
+      "description": "clock = day game in the daytime, night game under the lights after dark; alternate = day, then night, every other play; day / night = always that"
+    },
+    "day_start_hour": {
+      "type": "integer",
+      "default": 7,
+      "minimum": 0,
+      "maximum": 23,
+      "description": "clock mode: hour (0-23) the day game starts"
+    },
+    "night_start_hour": {
+      "type": "integer",
+      "default": 18,
+      "minimum": 0,
+      "maximum": 23,
+      "description": "clock mode: hour (0-23) the lights come on"
+    },
+    "show_fireworks": {
+      "type": "boolean",
+      "default": true,
+      "description": "Fireworks after the touchdown"
+    },
+    "show_text": {
+      "type": "boolean",
+      "default": true,
+      "description": "Flash TOUCHDOWN! after the score"
+    }
+  },
+  "required": [
+    "enabled"
+  ],
+  "additionalProperties": false
+}
