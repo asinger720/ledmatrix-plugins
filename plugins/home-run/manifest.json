@@ -1,0 +1,31 @@
+{
+  "id": "home-run",
+  "name": "Home Run",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "A pitch, a home-run swing, and the camera following the ball to the wall as the outfielder leaps and misses, with crowd, fireworks and HOME RUN!",
+  "entry_point": "manager.py",
+  "class_name": "HomeRunPlugin",
+  "category": "art",
+  "tags": [
+    "animation",
+    "baseball",
+    "sports",
+    "art"
+  ],
+  "display_modes": [
+    "home-run"
+  ],
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-05",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ]
+}

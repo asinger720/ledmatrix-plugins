@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Home Run Configuration",
+  "description": "Animated home run: pitch, swing, ball flight to the wall, leaping catch attempt, celebration",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable or disable this plugin"
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 33,
+      "minimum": 5,
+      "maximum": 600,
+      "description": "Seconds in the rotation (33 = three home runs at speed 1.0)"
+    },
+    "speed": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.3,
+      "maximum": 3.0,
+      "description": "Animation speed (1.0 = one home run every 11 s)"
+    },
+    "fps": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 60,
+      "description": "Frame rate (drop to 15-20 on a Pi Zero 2 / Pi 3)"
+    },
+    "batter_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        20,
+        40,
+        100
+      ],
+      "description": "Batter's helmet and trim color [R, G, B]"
+    },
+    "batter_pants_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        235,
+        235,
+        240
+      ],
+      "description": "Batter's uniform color [R, G, B]"
+    },
+    "batter_skin_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        255,
+        212,
+        178
+      ],
+      "description": "Batter's skin tone [R, G, B]"
+    },
+    "fielding_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        200,
+        40,
+        40
+      ],
+      "description": "Fielding team's cap and trim color [R, G, B]"
+    },
+    "fielding_jersey_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        175,
+        178,
+        190
+      ],
+      "description": "Fielding team's jersey color [R, G, B]"
+    },
+    "night_game": {
+      "type": "boolean",
+      "default": true,
+      "description": "Night game under the lights (off = day game)"
+    },
+    "show_fireworks": {
+      "type": "boolean",
+      "default": true,
+      "description": "Fireworks after the home run"
+    },
+    "show_text": {
+      "type": "boolean",
+      "default": true,
+      "description": "Flash HOME RUN! after it lands"
+    }
+  },
+  "required": [
+    "enabled"
+  ],
+  "additionalProperties": false
+}

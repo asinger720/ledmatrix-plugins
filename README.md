@@ -9,6 +9,7 @@ panel size (art is drawn for 32px-tall panels and doubled on 64px-tall ones).
 | [Astronaut Float](plugins/astronaut-float) | An astronaut drifting through parallax stars, with planets and shooting stars | ![](previews/astronaut-float.gif) |
 | [Hoops Kid](plugins/hoops-kid) | A full-court pickup game with passes, threes, rebounds and a live score | ![](previews/hoops-kid.gif) |
 | [Sunny Beach](plugins/sunny-beach) | Waves washing up the sand on a sunny day, with clouds, gulls, a palm tree and an umbrella | ![](previews/sunny-beach.gif) |
+| [Home Run](plugins/home-run) | A pitch, a home-run swing, and the ball followed to the wall as the outfielder leaps and misses | ![](previews/home-run.gif) |
 
 ## Install
 

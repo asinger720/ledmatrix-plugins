@@ -64,6 +64,27 @@
       "screenshot": "",
       "latest_version": "1.0.0",
       "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "home-run",
+      "name": "Home Run",
+      "description": "A pitch, a home-run swing, and the camera following the ball to the wall as the outfielder leaps and misses, with crowd, fireworks and HOME RUN!",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "baseball",
+        "sports",
+        "art"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/home-run",
+      "last_updated": "2026-12-05",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
     }
   ]
 }
