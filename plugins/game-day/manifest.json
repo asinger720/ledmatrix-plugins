@@ -1,0 +1,36 @@
+{
+  "id": "game-day",
+  "name": "Game Day",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "Your teams' live NBA, MLB and NFL games: the score full screen (ChuckBuilds' look when installed), then shrunk with scrolling box-score stats. Plus your Yahoo fantasy football matchup.",
+  "entry_point": "manager.py",
+  "class_name": "GameDayPlugin",
+  "category": "sports",
+  "tags": [
+    "sports",
+    "nba",
+    "mlb",
+    "nfl",
+    "live",
+    "stats",
+    "fantasy",
+    "yahoo"
+  ],
+  "display_modes": [
+    "game-day",
+    "game-day-fantasy"
+  ],
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-05",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ]
+}

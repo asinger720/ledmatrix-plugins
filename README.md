@@ -1,8 +1,8 @@
 # LEDMatrix plugins
 
 Animated plugins for [ChuckBuilds LEDMatrix](https://github.com/ChuckBuilds/LEDMatrix).
-They're pure animation, with no network access or API keys, and work on any
-panel size (art is drawn for 32px-tall panels and doubled on 64px-tall ones).
+The animations need no network access or API keys (Game Day uses ESPN's free
+data and, optionally, Yahoo Fantasy). All work on any panel size (art is drawn for 32px-tall panels and doubled on 64px-tall ones).
 
 | Plugin | What it shows | Preview |
 |---|---|---|
@@ -11,6 +11,7 @@ panel size (art is drawn for 32px-tall panels and doubled on 64px-tall ones).
 | [Sunny Beach](plugins/sunny-beach) | Waves washing up the sand on a sunny day, with clouds, gulls, a palm tree and an umbrella | ![](previews/sunny-beach.gif) |
 | [Home Run](plugins/home-run) | A pitch, a home-run swing, and the ball followed to the wall as the outfielder leaps and misses | ![](previews/home-run.gif) |
 | [Touchdown](plugins/touchdown) | A deep pass or a run that goes the distance, followed to the end zone, with missed tackles and a spike | ![](previews/touchdown.gif) |
+| [Game Day](plugins/game-day) | Your teams' live NBA/MLB/NFL games: big score (ChuckBuilds' look), then shrunk with scrolling stats; plus your Yahoo fantasy matchup | ![](previews/game-day.gif) |
 
 ## Install
 

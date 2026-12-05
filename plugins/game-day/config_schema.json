@@ -1,0 +1,145 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Game Day Configuration",
+  "description": "Your teams' live games full screen, then shrunk with scrolling stats; plus your Yahoo fantasy matchup",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable or disable this plugin"
+    },
+    "live_priority": {
+      "type": "boolean",
+      "default": true,
+      "description": "Take over the display while one of your teams is playing"
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 60,
+      "minimum": 10,
+      "maximum": 900,
+      "description": "Seconds per turn in the rotation"
+    },
+    "nba_teams": {
+      "type": "array",
+      "title": "NBA teams",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "NY"
+      ],
+      "description": "NBA teams, ESPN abbreviations (Knicks = NY). Leave empty to skip the NBA"
+    },
+    "mlb_teams": {
+      "type": "array",
+      "title": "MLB teams",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "NYY"
+      ],
+      "description": "MLB teams, ESPN abbreviations (Yankees = NYY). Leave empty to skip MLB"
+    },
+    "nfl_teams": {
+      "type": "array",
+      "title": "NFL teams",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "NYJ",
+        "NYG"
+      ],
+      "description": "NFL teams, ESPN abbreviations (Jets = NYJ, Giants = NYG). Leave empty to skip the NFL"
+    },
+    "score_seconds": {
+      "type": "number",
+      "default": 8,
+      "minimum": 2,
+      "maximum": 60,
+      "description": "Seconds the score shows full screen before shrinking"
+    },
+    "stats_max_seconds": {
+      "type": "number",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 180,
+      "description": "Most seconds of scrolling stats before the big score comes back (the next turn picks up where it left off)"
+    },
+    "scroll_speed": {
+      "type": "number",
+      "default": 36,
+      "minimum": 8,
+      "maximum": 120,
+      "description": "Stats scroll speed (pixels per second, at 32px-tall scale)"
+    },
+    "stats_refresh_seconds": {
+      "type": "number",
+      "default": 30,
+      "minimum": 15,
+      "maximum": 300,
+      "description": "How often to download the box score during a game"
+    },
+    "show_final_minutes": {
+      "type": "number",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 180,
+      "description": "Keep showing the final score and stats this many minutes after a game ends"
+    },
+    "use_chuckbuilds_scoreboard": {
+      "type": "boolean",
+      "default": true,
+      "description": "Draw the big score with ChuckBuilds' scoreboard plugin when it's installed (their logos and layout); off = Game Day's own"
+    },
+    "fps": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 60,
+      "description": "Frame rate (drop to 15-20 on a Pi Zero 2 / Pi 3)"
+    },
+    "fantasy_enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show your Yahoo Fantasy Football matchup as its own screen"
+    },
+    "yahoo_client_id": {
+      "type": "string",
+      "default": "",
+      "x-secret": true,
+      "description": "Client ID of your Yahoo developer app (see the README)"
+    },
+    "yahoo_client_secret": {
+      "type": "string",
+      "default": "",
+      "x-secret": true,
+      "description": "Client Secret of your Yahoo developer app"
+    },
+    "yahoo_auth_code": {
+      "type": "string",
+      "default": "",
+      "x-secret": true,
+      "description": "One-time code from Yahoo's sign-in page (link in the README and in the LEDMatrix log). Codes expire after a few minutes"
+    },
+    "yahoo_league_id": {
+      "type": "string",
+      "default": "",
+      "description": "Your Yahoo league ID (the number in your league's URL). Only needed if you're in more than one league"
+    },
+    "fantasy_refresh_seconds": {
+      "type": "number",
+      "default": 120,
+      "minimum": 60,
+      "maximum": 3600,
+      "description": "How often to update fantasy scores (every 60 s while an NFL team of yours is playing)"
+    }
+  },
+  "required": [
+    "enabled"
+  ],
+  "additionalProperties": false
+}

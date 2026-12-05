@@ -106,6 +106,31 @@
       "screenshot": "",
       "latest_version": "1.0.0",
       "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "game-day",
+      "name": "Game Day",
+      "description": "Your teams' live NBA, MLB and NFL games: the score full screen (ChuckBuilds' look when installed), then shrunk with scrolling box-score stats. Plus your Yahoo fantasy football matchup.",
+      "author": "Adam",
+      "category": "sports",
+      "tags": [
+        "sports",
+        "nba",
+        "mlb",
+        "nfl",
+        "live",
+        "stats",
+        "fantasy",
+        "yahoo"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/game-day",
+      "last_updated": "2026-12-05",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
     }
   ]
 }
