@@ -8,18 +8,14 @@
     },
     "suit": {
       "type": "string",
+      "enum": ["classic", "miles", "symbiote"],
       "default": "classic",
-      "enum": [
-        "classic",
-        "miles",
-        "symbiote"
-      ],
-      "description": "Spider-Man suit style (classic, miles, symbiote)"
+      "description": "Spider-Man suit style (classic, miles, or symbiote)"
     },
     "show_clock": {
       "type": "boolean",
       "default": true,
-      "description": "Display live digital clock in the top-left night sky"
+      "description": "Display live digital clock in the top-left sky"
     },
     "scroll_speed": {
       "type": "number",
