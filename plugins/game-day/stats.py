@@ -264,8 +264,9 @@ def scoreboard_url(league):
     return "%s/%s/scoreboard" % (ESPN, LEAGUE_PATH[league])
 
 
-def games_from_scoreboard(data, league, favs, include_final=False):
-    """Fallback: ChuckBuilds-style game dicts for favourite-team games."""
+def games_from_scoreboard(data, league, favs, include_final=False, all_teams=False):
+    """ChuckBuilds-style game dicts for favourite-team games (or every game
+    with all_teams). Each dict gets 'fav': True when one of favs is playing."""
     games = []
     for ev in (data or {}).get("events") or []:
         comp = (ev.get("competitions") or [{}])[0]
@@ -274,7 +275,8 @@ def games_from_scoreboard(data, league, favs, include_final=False):
         teams = {c.get("homeAway"): c for c in comp.get("competitors") or []}
         home, away = teams.get("home") or {}, teams.get("away") or {}
         ha, aa = _team_abbr(home), _team_abbr(away)
-        if not ({ha, aa} & set(favs)):
+        is_fav = bool({ha, aa} & set(favs))
+        if not (is_fav or all_teams):
             continue
         if state != "in" and not (include_final and state == "post"):
             continue
@@ -289,5 +291,6 @@ def games_from_scoreboard(data, league, favs, include_final=False):
             "period": status.get("period"), "clock": status.get("displayClock", ""),
             "down_distance_text": sit.get("shortDownDistanceText") or sit.get("downDistanceText", ""),
             "outs": sit.get("outs"), "is_live": state == "in", "is_final": state == "post",
+            "fav": is_fav,
         })
     return games

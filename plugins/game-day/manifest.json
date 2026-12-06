@@ -1,9 +1,9 @@
 {
   "id": "game-day",
   "name": "Game Day",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "Adam",
-  "description": "Your teams' live NBA, MLB and NFL games: the score full screen (ChuckBuilds' look when installed), then shrunk with scrolling box-score stats. Plus your Yahoo fantasy basketball matchup.",
+  "description": "Your teams' live NBA, MLB and NFL games: the score full screen (ChuckBuilds' look when installed), then shrunk with scrolling box-score stats. Optionally every other live game in the leagues you pick. Plus your Yahoo fantasy basketball matchup.",
   "entry_point": "manager.py",
   "class_name": "GameDayPlugin",
   "category": "sports",
@@ -26,6 +26,12 @@
     ">=2.0.0"
   ],
   "versions": [
+    {
+      "version": "1.2.0",
+      "released": "2026-12-05",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "All games per league: turn on nba_all_games / mlb_all_games / nfl_all_games to also rotate every other live game's score after your teams'. Your teams keep the floor while they play, and only their scoring interrupts."
+    },
     {
       "version": "1.1.0",
       "released": "2026-12-05",

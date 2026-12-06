@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
   "title": "Game Day Configuration",
-  "description": "Your teams' live games full screen, then shrunk with scrolling stats; plus your Yahoo fantasy basketball matchup",
+  "description": "Your teams' live games full screen, then shrunk with scrolling stats; optionally every other game in chosen leagues; plus your Yahoo fantasy basketball matchup",
   "properties": {
     "enabled": {
       "type": "boolean",
@@ -54,6 +54,46 @@
         "NYG"
       ],
       "description": "NFL teams, ESPN abbreviations (Jets = NYJ, Giants = NYG). Leave empty to skip the NFL"
+    },
+    "nba_all_games": {
+      "type": "boolean",
+      "title": "All NBA games",
+      "default": false,
+      "description": "Also show every other live NBA game, as a rotation of scores after your teams' games"
+    },
+    "mlb_all_games": {
+      "type": "boolean",
+      "title": "All MLB games",
+      "default": false,
+      "description": "Also show every other live MLB game, as a rotation of scores after your teams' games"
+    },
+    "nfl_all_games": {
+      "type": "boolean",
+      "title": "All NFL games",
+      "default": false,
+      "description": "Also show every other live NFL game, as a rotation of scores after your teams' games"
+    },
+    "other_games_seconds": {
+      "type": "number",
+      "default": 6,
+      "minimum": 2,
+      "maximum": 60,
+      "description": "Seconds each other game's score shows before moving to the next"
+    },
+    "other_games_stats": {
+      "type": "boolean",
+      "default": false,
+      "description": "Give other games the full treatment too (scrolling box-score stats). Off = score only, fewer downloads"
+    },
+    "other_games_during_favorites": {
+      "type": "boolean",
+      "default": false,
+      "description": "Keep showing other games while one of your teams is playing. Off = only your teams' games until they finish"
+    },
+    "other_games_take_over": {
+      "type": "boolean",
+      "default": false,
+      "description": "Let other live games take over the display like your teams do (live priority). Off = they only show in Game Day's normal turn"
     },
     "score_seconds": {
       "type": "number",

@@ -1,7 +1,8 @@
 """
 Game Day - LEDMatrix plugin.
 
-For your teams' live NBA, MLB and NFL games: the score full screen (drawn by
+For your teams' live NBA, MLB and NFL games (and, per league, optionally
+every other live game, shown as a rotation of scores after yours): the score full screen (drawn by
 ChuckBuilds' own scoreboard plugin when it's installed, so their logo and
 layout updates carry over), then the score shrinks into a bar and the game's
 stats scroll beside it, then back to the big score. A score change jumps
@@ -82,6 +83,12 @@ class GameDayPlugin(BasePlugin):
             "mlb": [t.upper() for t in config.get("mlb_teams", ["NYY"]) if t],
             "nfl": [t.upper() for t in config.get("nfl_teams", ["NYJ", "NYG"]) if t],
         }
+        # leagues where every game is shown, not just your teams'
+        self.all_games = {lg: bool(config.get("%s_all_games" % lg, False)) for lg in LEAGUES}
+        self.other_seconds = max(2.0, float(config.get("other_games_seconds", 6)))
+        self.other_stats = bool(config.get("other_games_stats", False))
+        self.others_with_favs = bool(config.get("other_games_during_favorites", False))
+        self.others_take_over = bool(config.get("other_games_take_over", False))
         self.score_seconds = float(config.get("score_seconds", 8))
         self.stats_max_seconds = float(config.get("stats_max_seconds", 30))
         self.scroll_speed = float(config.get("scroll_speed", 36))
@@ -122,12 +129,13 @@ class GameDayPlugin(BasePlugin):
         found = []
         for lg in LEAGUES:
             favs = self.teams[lg]
-            if not favs:
+            every = self.all_games[lg]
+            if not favs and not every:
                 continue
-            cb = self.bridge.live_games(lg, favs) if self.use_cb else None
+            cb = self.bridge.live_games(lg, favs, all_teams=every) if self.use_cb else None
             try:
                 espn = stats.games_from_scoreboard(self._fetch_json(stats.scoreboard_url(lg)), lg, favs,
-                                                   include_final=True)
+                                                   include_final=True, all_teams=every)
             except Exception as e:
                 self.logger.debug("ESPN %s scoreboard failed: %s", lg, e)
                 espn = []
@@ -137,6 +145,8 @@ class GameDayPlugin(BasePlugin):
                 merged = dict(by_id.get(gid, {}))
                 merged.update({k: v for k, v in g.items() if v not in (None, "")})
                 merged["id"], merged["league"], merged["is_live"] = gid, lg, True
+                merged["fav"] = bool({str(merged.get("home_abbr", "")).upper(),
+                                      str(merged.get("away_abbr", "")).upper()} & set(favs))
                 by_id[gid] = merged
             for gid, g in by_id.items():
                 if g.get("is_final"):
@@ -152,6 +162,12 @@ class GameDayPlugin(BasePlugin):
                 g = dict(g)
                 g["status_text"] = "FINAL"
                 found.append(g)
+        # your teams first, then everyone else in league order (ESPN lists by start time)
+        found.sort(key=lambda g: (0 if g.get("fav") else 1, LEAGUES.index(g.get("league", "nba"))))
+        keep = {g.get("id") for g in found} | set(self._finals)
+        for cache in (self._cards, self._scores, self._tick_off, self._stats_at, self.items):
+            for gid in [k for k in cache if k not in keep]:
+                cache.pop(gid, None)
         with self._lock:
             self.games = found
 
@@ -160,6 +176,8 @@ class GameDayPlugin(BasePlugin):
             gid = g.get("id")
             if not gid or now - self._stats_at.get(gid, 0) < self.stats_refresh:
                 continue
+            if not g.get("fav") and not self.other_stats:
+                continue                     # other teams' games show the score only
             self._stats_at[gid] = now
             try:
                 summary = self._fetch_json(stats.summary_url(g["league"], gid))
@@ -185,7 +203,7 @@ class GameDayPlugin(BasePlugin):
                 self._yahoo_code = ""
         if not self.yahoo.signed_in:
             return
-        live = any(g.get("league") == self.fantasy_sport for g in self.games)
+        live = any(g.get("league") == self.fantasy_sport and g.get("fav") for g in self.games)
         every = 60.0 if live else self.fantasy_refresh
         if now - self._fantasy_at < every:
             return
@@ -215,7 +233,10 @@ class GameDayPlugin(BasePlugin):
 
     # ------------------------------------------------------- live hooks
     def has_live_content(self):
-        return any(g.get("is_live") and not g.get("is_final") for g in self.games)
+        """Take over the display for your teams' live games (and, if allowed,
+        for any live game in a league set to show every game)."""
+        return any(g.get("is_live") and not g.get("is_final") and (g.get("fav") or self.others_take_over)
+                   for g in self.games)
 
     def get_live_modes(self):
         return ["game-day"]
@@ -254,6 +275,9 @@ class GameDayPlugin(BasePlugin):
             return self._display_fantasy(force_clear)
         with self._lock:
             games = list(self.games)
+        if not self.others_with_favs and any(g.get("fav") and not g.get("is_final")
+                                             and g.get("status_text") != "FINAL" for g in games):
+            games = [g for g in games if g.get("fav")]      # your teams have the floor while live
         if not games:
             return False
         now = time.monotonic()
@@ -262,15 +286,26 @@ class GameDayPlugin(BasePlugin):
         self._last_frame = now
         try:
             # someone scored? jump to that game's big score
+            any_fav = any(g.get("fav") for g in games)
             for i, g in enumerate(games):
                 sc = (g.get("home_score"), g.get("away_score"))
                 if g.get("id") in self._scores and self._scores[g["id"]] != sc:
-                    self._focus, self._cycle_t0 = i, now
+                    # only your teams' scoring interrupts (or anyone's, when none of yours play)
+                    if g.get("fav") or not any_fav:
+                        self._focus, self._cycle_t0 = i, now
                 self._scores[g.get("id")] = sc
             if self._cycle_t0 is None or force_clear:
                 self._cycle_t0 = now
             self._focus %= len(games)
             game = games[self._focus]
+            if not game.get("fav") and not self.other_stats:
+                # other teams' games: the big score for a few seconds, then the next game
+                if now - self._cycle_t0 >= self.other_seconds:
+                    self._focus = (self._focus + 1) % len(games)
+                    self._cycle_t0 = now
+                    game = games[self._focus]
+                self._show(self._card(game))
+                return True
             items = self.items.get(game.get("id"), [])
             t = now - self._cycle_t0
             r = self._r()

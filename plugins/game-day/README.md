@@ -18,6 +18,27 @@ When one of your teams is playing, Game Day takes over the panel:
    that game's big score. The final score and stats stay up for 10 minutes
    after the game ends.
 
+## Every other game, too (optional)
+
+Turn on `nba_all_games`, `mlb_all_games` and/or `nfl_all_games` and Game Day
+also shows every other live game in those leagues, as a rotation of big
+scores (6 seconds each by default) after your teams' games:
+
+- **Your teams come first.** While one of them is playing, only your teams'
+  games are shown (turn on `other_games_during_favorites` to keep the others
+  in the rotation too). Once your game ends, its final shares the rotation
+  with everyone else.
+- **Only your teams' scoring interrupts.** A score in another game never
+  pulls the display away from yours.
+- **No takeover by default.** Other games show in Game Day's normal turn in
+  the rotation; your teams' games still take over with live priority. Turn on
+  `other_games_take_over` if you want any live game to take over.
+- **Scores only by default.** Turn on `other_games_stats` to give other games
+  the scrolling box-score stats too (one more ESPN download per game every 30 s).
+
+You can turn on a league's all-games option with its favourite list empty to
+follow just the league.
+
 A second screen shows your **Yahoo Fantasy Basketball** matchup. In a
 head-to-head categories league (the usual for basketball) it shows how many
 categories each of you is winning, then scrolls each category's totals, green
@@ -70,6 +91,11 @@ your league's web address).
 |---|---|---|
 | live_priority | true | Take over the display during your teams' games |
 | nba_teams / mlb_teams / nfl_teams | NY / NYY / NYJ, NYG | Your teams (ESPN abbreviations); empty skips that league |
+| nba_all_games / mlb_all_games / nfl_all_games | false | Also rotate every other live game in that league |
+| other_games_seconds | 6 | Seconds per other game's score |
+| other_games_stats | false | Scrolling stats for other games too |
+| other_games_during_favorites | false | Keep other games in the rotation while your team plays |
+| other_games_take_over | false | Let any live game take over the display, not just your teams' |
 | score_seconds | 8 | Seconds of full-screen score before it shrinks |
 | stats_max_seconds | 30 | Most seconds of stats per turn; the next turn continues where it left off |
 | scroll_speed | 36 | Stats scroll speed |

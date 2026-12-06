@@ -43,8 +43,9 @@ class ChuckBuildsBridge:
         except Exception:
             return None
 
-    def live_games(self, league, favs):
-        """Their live games involving our teams (their dicts, plus 'league')."""
+    def live_games(self, league, favs, all_teams=False):
+        """Their live games involving our teams, or every live game with
+        all_teams (their dicts, plus 'league' and 'fav')."""
         inst = self.plugin(league)
         if inst is None:
             return None                      # not installed / not loaded
@@ -55,9 +56,12 @@ class ChuckBuildsBridge:
             for g in games:
                 if not isinstance(g, dict) or g.get("is_final"):
                     continue
-                if {str(g.get("home_abbr", "")).upper(), str(g.get("away_abbr", "")).upper()} & set(favs):
+                is_fav = bool({str(g.get("home_abbr", "")).upper(),
+                               str(g.get("away_abbr", "")).upper()} & set(favs))
+                if is_fav or all_teams:
                     g = dict(g)
                     g.setdefault("league", league)
+                    g["fav"] = is_fav
                     out.append(g)
             return out
         except Exception as e:
