@@ -153,6 +153,28 @@
       "screenshot": "",
       "latest_version": "1.0.0",
       "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "snow-day",
+      "name": "Snow Day",
+      "description": "A snowy hillside village: falling snow, a kid sledding, a snowman, smoking chimneys and glowing windows. Day and night follow the real clock, with holiday lights and a sleigh in the sky over the holidays.",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "winter",
+        "snow",
+        "holiday",
+        "art"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/snow-day",
+      "last_updated": "2026-12-05",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
     }
   ]
 }

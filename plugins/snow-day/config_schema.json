@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Snow Day Configuration",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable or disable this plugin"
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 600,
+      "description": "Seconds to show the snow scene in the rotation"
+    },
+    "speed": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.25,
+      "maximum": 3.0,
+      "description": "Animation speed (1.0 = normal)"
+    },
+    "fps": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 60,
+      "description": "Frames per second (lower it on a Pi Zero or older Pi)"
+    },
+    "snow_amount": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.3,
+      "maximum": 3.0,
+      "description": "How hard it snows (1.0 = normal, 2.0 = blizzard)"
+    },
+    "time_of_day": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "day",
+        "night"
+      ],
+      "default": "auto",
+      "description": "Auto follows the clock; or always show day or night"
+    },
+    "night_starts_hour": {
+      "type": "integer",
+      "default": 17,
+      "minimum": 0,
+      "maximum": 23,
+      "description": "Hour (0-23) when the scene switches to night"
+    },
+    "night_ends_hour": {
+      "type": "integer",
+      "default": 7,
+      "minimum": 0,
+      "maximum": 23,
+      "description": "Hour (0-23) when the scene switches back to day"
+    },
+    "holiday_lights": {
+      "type": "string",
+      "enum": [
+        "holidays",
+        "december",
+        "always",
+        "never"
+      ],
+      "default": "holidays",
+      "description": "When the roofs get twinkling lights at night (holidays = Nov 25 to Jan 6)"
+    },
+    "sleigh": {
+      "type": "string",
+      "enum": [
+        "december",
+        "holidays",
+        "always",
+        "never"
+      ],
+      "default": "december",
+      "description": "When a sleigh flies across the night sky"
+    }
+  }
+}

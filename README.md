@@ -10,6 +10,7 @@ data and, optionally, Yahoo Fantasy). All work on any panel size (art is drawn f
 | [Hoops Kid](plugins/hoops-kid) | A full-court pickup game with passes, threes, rebounds and a live score | ![](previews/hoops-kid.gif) |
 | [Sunny Beach](plugins/sunny-beach) | Waves washing up the sand on a sunny day, with clouds, gulls, a palm tree and an umbrella | ![](previews/sunny-beach.gif) |
 | [Under the Sea](plugins/under-the-sea) | An aquarium with fish, a pulsing jellyfish, a sea turtle, a crab, swaying seaweed and a bubbling treasure chest | ![](previews/under-the-sea.gif) |
+| [Snow Day](plugins/snow-day) | A snowy village with a kid sledding, a snowman and smoking chimneys; day or night by the clock, with holiday lights and a sleigh in December | ![](previews/snow-day.gif) |
 | [Home Run](plugins/home-run) | A pitch, a home-run swing, and the ball followed to the wall as the outfielder leaps and misses | ![](previews/home-run.gif) |
 | [Touchdown](plugins/touchdown) | A deep pass or a run that goes the distance, followed to the end zone, with missed tackles and a spike | ![](previews/touchdown.gif) |
 | [Game Day](plugins/game-day) | Your teams' live NBA/MLB/NFL games: big score (ChuckBuilds' look), then shrunk with scrolling stats; plus your Yahoo fantasy basketball matchup | ![](previews/game-day.gif) |

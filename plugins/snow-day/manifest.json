@@ -1,0 +1,33 @@
+{
+  "id": "snow-day",
+  "name": "Snow Day",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "A snowy hillside village: falling snow, a kid sledding, a snowman, smoking chimneys and glowing windows. Day and night follow the real clock, with holiday lights and a sleigh in the sky over the holidays.",
+  "entry_point": "manager.py",
+  "class_name": "SnowDayPlugin",
+  "category": "art",
+  "tags": [
+    "animation",
+    "winter",
+    "snow",
+    "holiday",
+    "art"
+  ],
+  "display_modes": [
+    "snow-day"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-05",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ],
+  "last_updated": "2026-12-05",
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ]
+}
