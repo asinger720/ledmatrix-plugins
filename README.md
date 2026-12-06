@@ -11,6 +11,10 @@ data and, optionally, Yahoo Fantasy). All work on any panel size (art is drawn f
 | [Sunny Beach](plugins/sunny-beach) | Waves washing up the sand on a sunny day, with clouds, gulls, a palm tree and an umbrella | ![](previews/sunny-beach.gif) |
 | [Under the Sea](plugins/under-the-sea) | An aquarium with fish, a pulsing jellyfish, a sea turtle, a crab, swaying seaweed and a bubbling treasure chest | ![](previews/under-the-sea.gif) |
 | [Snow Day](plugins/snow-day) | A snowy village with a kid sledding, a snowman and smoking chimneys; day or night by the clock, with holiday lights and a sleigh in December | ![](previews/snow-day.gif) |
+| [Santa's Sleigh](plugins/santa-sleigh) | Santa and his reindeer over a snowy town at night, dropping presents onto the roofs, with a countdown to Christmas | ![](previews/santa-sleigh.gif) |
+| [Mount Olympus](plugins/mount-olympus) | A storm over Mount Olympus: a glowing temple above the clouds, lightning that lights the sky, rain and an eagle | ![](previews/mount-olympus.gif) |
+| [Pegasus](plugins/pegasus-flight) | The winged horse flying over the sea at sunset, wings beating, with a gold sparkle trail | ![](previews/pegasus-flight.gif) |
+| [Poseidon's Sea](plugins/poseidons-sea) | A Greek ship on a rolling night sea, a sea serpent that surfaces and Poseidon's trident rising from the waves | ![](previews/poseidons-sea.gif) |
 | [Home Run](plugins/home-run) | A pitch, a home-run swing, and the ball followed to the wall as the outfielder leaps and misses | ![](previews/home-run.gif) |
 | [Touchdown](plugins/touchdown) | A deep pass or a run that goes the distance, followed to the end zone, with missed tackles and a spike | ![](previews/touchdown.gif) |
 | [Game Day](plugins/game-day) | Your teams' live NBA/MLB/NFL games: big score (ChuckBuilds' look), then shrunk with scrolling stats; plus your Yahoo fantasy basketball matchup | ![](previews/game-day.gif) |

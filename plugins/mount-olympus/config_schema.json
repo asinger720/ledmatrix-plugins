@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Mount Olympus Configuration",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable or disable this plugin"
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 600,
+      "description": "Seconds to show it in the rotation"
+    },
+    "speed": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.25,
+      "maximum": 3.0,
+      "description": "Animation speed (1.0 = normal)"
+    },
+    "fps": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 60,
+      "description": "Frames per second (lower it on a Pi Zero or older Pi)"
+    },
+    "lightning_every": {
+      "type": "number",
+      "default": 4.0,
+      "description": "Seconds between lightning strikes",
+      "minimum": 1.5,
+      "maximum": 30
+    },
+    "show_rain": {
+      "type": "boolean",
+      "default": true,
+      "description": "Slanting rain"
+    }
+  }
+}

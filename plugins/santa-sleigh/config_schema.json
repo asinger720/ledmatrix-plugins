@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Santa's Sleigh Configuration",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable or disable this plugin"
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 600,
+      "description": "Seconds to show Santa in the rotation"
+    },
+    "speed": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.25,
+      "maximum": 3.0,
+      "description": "Animation speed (1.0 = normal)"
+    },
+    "fps": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 60,
+      "description": "Frames per second (lower it on a Pi Zero or older Pi)"
+    },
+    "show_snow": {
+      "type": "boolean",
+      "default": true,
+      "description": "Light snow falling"
+    },
+    "show_countdown": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show '19 DAYS TO CHRISTMAS' at the top (CHRISTMAS EVE! and MERRY CHRISTMAS! on the days)"
+    },
+    "countdown_starts_days_before": {
+      "type": "integer",
+      "default": 60,
+      "minimum": 1,
+      "maximum": 366,
+      "description": "Only show the countdown this many days before Christmas"
+    },
+    "countdown_number_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        255,
+        215,
+        60
+      ],
+      "description": "Color of the number of days [R, G, B]"
+    },
+    "countdown_label_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        255,
+        255,
+        255
+      ],
+      "description": "Color of 'TO CHRISTMAS' [R, G, B]"
+    }
+  }
+}

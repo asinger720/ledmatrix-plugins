@@ -1,0 +1,33 @@
+{
+  "id": "pegasus-flight",
+  "name": "Pegasus",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "The winged horse of Greek myth flying over the sea at sunset, wings beating, with a trail of gold sparkles, pink clouds and a sinking sun.",
+  "entry_point": "manager.py",
+  "class_name": "PegasusPlugin",
+  "category": "art",
+  "tags": [
+    "animation",
+    "greek",
+    "mythology",
+    "sunset",
+    "art"
+  ],
+  "display_modes": [
+    "pegasus-flight"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-05",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ],
+  "last_updated": "2026-12-05",
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ]
+}

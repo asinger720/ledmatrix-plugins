@@ -1,0 +1,33 @@
+{
+  "id": "santa-sleigh",
+  "name": "Santa's Sleigh",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "Santa and his reindeer fly over a snowy town at night, dropping presents onto the roofs, with an optional countdown to Christmas.",
+  "entry_point": "manager.py",
+  "class_name": "SantaSleighPlugin",
+  "category": "art",
+  "tags": [
+    "animation",
+    "christmas",
+    "holiday",
+    "santa",
+    "countdown"
+  ],
+  "display_modes": [
+    "santa-sleigh"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-05",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ],
+  "last_updated": "2026-12-05",
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ]
+}

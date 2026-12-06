@@ -1,0 +1,33 @@
+{
+  "id": "mount-olympus",
+  "name": "Mount Olympus",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "A storm over Mount Olympus: a glowing temple on the snowy summit above the clouds, lightning strikes that light up the sky, rain and a gliding eagle.",
+  "entry_point": "manager.py",
+  "class_name": "MountOlympusPlugin",
+  "category": "art",
+  "tags": [
+    "animation",
+    "greek",
+    "mythology",
+    "storm",
+    "art"
+  ],
+  "display_modes": [
+    "mount-olympus"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-05",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ],
+  "last_updated": "2026-12-05",
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ]
+}

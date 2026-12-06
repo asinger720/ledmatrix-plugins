@@ -175,6 +175,94 @@
       "screenshot": "",
       "latest_version": "1.0.0",
       "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "santa-sleigh",
+      "name": "Santa's Sleigh",
+      "description": "Santa and his reindeer fly over a snowy town at night, dropping presents onto the roofs, with an optional countdown to Christmas.",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "christmas",
+        "holiday",
+        "santa",
+        "countdown"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/santa-sleigh",
+      "last_updated": "2026-12-05",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "mount-olympus",
+      "name": "Mount Olympus",
+      "description": "A storm over Mount Olympus: a glowing temple on the snowy summit above the clouds, lightning strikes that light up the sky, rain and a gliding eagle.",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "greek",
+        "mythology",
+        "storm",
+        "art"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/mount-olympus",
+      "last_updated": "2026-12-05",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "pegasus-flight",
+      "name": "Pegasus",
+      "description": "The winged horse of Greek myth flying over the sea at sunset, wings beating, with a trail of gold sparkles, pink clouds and a sinking sun.",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "greek",
+        "mythology",
+        "sunset",
+        "art"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/pegasus-flight",
+      "last_updated": "2026-12-05",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "poseidons-sea",
+      "name": "Poseidon's Sea",
+      "description": "A Greek ship rowing across a rolling night sea, with a sea serpent that arches out of the waves and Poseidon's golden trident rising in a burst of light.",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "greek",
+        "mythology",
+        "ocean",
+        "art"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/poseidons-sea",
+      "last_updated": "2026-12-05",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
     }
   ]
 }

@@ -1,0 +1,33 @@
+{
+  "id": "poseidons-sea",
+  "name": "Poseidon's Sea",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "A Greek ship rowing across a rolling night sea, with a sea serpent that arches out of the waves and Poseidon's golden trident rising in a burst of light.",
+  "entry_point": "manager.py",
+  "class_name": "PoseidonsSeaPlugin",
+  "category": "art",
+  "tags": [
+    "animation",
+    "greek",
+    "mythology",
+    "ocean",
+    "art"
+  ],
+  "display_modes": [
+    "poseidons-sea"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-05",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ],
+  "last_updated": "2026-12-05",
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ]
+}
