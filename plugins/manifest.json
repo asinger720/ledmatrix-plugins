@@ -1,0 +1,11 @@
+{
+  "id": "spiderman-swinger",
+  "name": "Spider-Man Web-Swinger",
+  "version": "1.2.0",
+  "author": "Custom",
+  "description": "64x32 Spider-Man web-swinging, web-zipping, and spire-perching across a night skyline with selectable suits (Classic, Miles Morales, Symbiote) and live clock.",
+  "entry_point": "manager.py",
+  "class_name": "SpidermanSwingerPlugin",
+  "compatible_versions": [">=2.0.0"],
+  "display_modes": ["spiderman-swinger"]
+}

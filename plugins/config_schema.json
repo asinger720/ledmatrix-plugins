@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable Spider-Man Web-Swinger"
+    },
+    "suit": {
+      "type": "string",
+      "enum": ["classic", "miles", "symbiote"],
+      "default": "classic",
+      "description": "Spider-Man suit style: classic (Red/Blue), miles (Black/Red), or symbiote (Black/White)"
+    },
+    "show_clock": {
+      "type": "boolean",
+      "default": true,
+      "description": "Display live digital clock in the top-left night sky"
+    },
+    "scroll_speed": {
+      "type": "number",
+      "default": 0.04,
+      "minimum": 0.02,
+      "maximum": 0.15,
+      "description": "Animation frame delay in seconds (lower = faster)"
+    },
+    "display_duration": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 10,
+      "maximum": 300,
+      "description": "Seconds to display before rotating to the next plugin"
+    }
+  }
+}
