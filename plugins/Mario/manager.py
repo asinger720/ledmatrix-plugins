@@ -3,9 +3,8 @@ from datetime import datetime
 from PIL import Image, ImageDraw
 from src.plugin_system.base_plugin import BasePlugin
 
-
 class MarioRunnerPlugin(BasePlugin):
-    """64x32 Side-scrolling Mario animation plugin with Goombas, bricks, and clock."""
+    """128x32 & 64x32 Side-scrolling Mario animation plugin with Goombas, bricks, hills, and clock."""
 
     def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
@@ -13,8 +12,9 @@ class MarioRunnerPlugin(BasePlugin):
         self.scroll_speed = float(self.config.get("scroll_speed", 0.04))
         self.show_clock = bool(self.config.get("show_clock", True))
 
-        self.width = getattr(self.display_manager, "width", 64)
+        self.width = getattr(self.display_manager, "width", 128)
         self.height = getattr(self.display_manager, "height", 32)
+        self.is_ultrawide = self.width >= 96
 
         # Colors
         self.SKY = (92, 148, 252)
@@ -32,6 +32,9 @@ class MarioRunnerPlugin(BasePlugin):
         self.BRICK_DARK = (0, 0, 0)
         self.USED_BLOCK = (136, 112, 80)
         self.CLOUD_WHITE = (252, 252, 252)
+        self.HILL_GREEN = (0, 148, 0)
+        self.HILL_SPOT = (0, 104, 0)
+        self.BUSH_GREEN = (128, 208, 16)
 
         # Sprite Palettes
         self.PALETTE = {
@@ -106,7 +109,7 @@ class MarioRunnerPlugin(BasePlugin):
             "..KK.KK.",
         ]
 
-        # Tiny 3x5 Pixel Font for crisp clock & coin digits
+        # Tiny 3x5 Pixel Font
         self.DIGITS = {
             "0": ["111", "101", "101", "101", "111"],
             "1": ["010", "110", "010", "010", "111"],
@@ -123,7 +126,7 @@ class MarioRunnerPlugin(BasePlugin):
 
         # World state
         self.ground_y = 27
-        self.mario_x = 10
+        self.mario_x = 18 if self.is_ultrawide else 10
         self.mario_y = self.ground_y - 10
         self.mario_vy = 0.0
         self.is_jumping = False
@@ -132,23 +135,36 @@ class MarioRunnerPlugin(BasePlugin):
         self.frame_count = 0
         self.score_coins = 0
 
-        # Initial level layout (Brick - ? - Brick cluster, Goomba, Pipe)
-        self.entities = [
-            {"type": "brick", "x": 38, "y": 12, "bump_offset": 0},
-            {"type": "qblock", "x": 45, "y": 12, "hit": False, "bump_offset": 0, "coin_y": None, "coin_timer": 0},
-            {"type": "brick", "x": 52, "y": 12, "bump_offset": 0},
-            {"type": "goomba", "x": 74, "y": self.ground_y - 7, "squished": False, "squish_timer": 0},
-            {"type": "pipe", "x": 98, "y": 20, "h": 7},
+        # Background parallax elements (hills, bushes, clouds)
+        self.hills = [
+            {"x": 8, "h": 9},
+            {"x": 64, "h": 7},
+            {"x": 118, "h": 10},
         ]
-        self.clouds = [(24, 3), (52, 5)]
+        self.bushes = [
+            {"x": 36, "w": 14},
+            {"x": 92, "w": 18},
+        ]
+        self.clouds = [(24, 3), (58, 5), (94, 2), (126, 4)]
+
+        # Initial level layout populated across full width
+        self.entities = [
+            {"type": "brick", "x": 42, "y": 12, "bump_offset": 0},
+            {"type": "qblock", "x": 49, "y": 12, "hit": False, "bump_offset": 0, "coin_y": None, "coin_timer": 0},
+            {"type": "brick", "x": 56, "y": 12, "bump_offset": 0},
+            {"type": "goomba", "x": 78, "y": self.ground_y - 7, "squished": False, "squish_timer": 0},
+            {"type": "pipe", "x": 104, "y": 20, "h": 7},
+            {"type": "qblock", "x": 128, "y": 12, "hit": False, "bump_offset": 0, "coin_y": None, "coin_timer": 0},
+            {"type": "qblock", "x": 136, "y": 12, "hit": False, "bump_offset": 0, "coin_y": None, "coin_timer": 0},
+        ]
 
     def update(self):
         pass
 
     def _spawn_next_chunk(self):
         furthest_x = max(e["x"] for e in self.entities) if self.entities else self.width
-        start_x = furthest_x + random.randint(24, 32)
-        pattern = random.choice(["block_trio", "goomba", "pipe", "double_q"])
+        start_x = furthest_x + random.randint(24, 34)
+        pattern = random.choice(["block_trio", "goomba", "pipe", "double_q", "goomba_duo"])
 
         if pattern == "block_trio":
             self.entities.append({"type": "brick", "x": start_x, "y": 12, "bump_offset": 0})
@@ -159,6 +175,9 @@ class MarioRunnerPlugin(BasePlugin):
             self.entities.append({"type": "qblock", "x": start_x + 8, "y": 12, "hit": False, "bump_offset": 0, "coin_y": None, "coin_timer": 0})
         elif pattern == "goomba":
             self.entities.append({"type": "goomba", "x": start_x, "y": self.ground_y - 7, "squished": False, "squish_timer": 0})
+        elif pattern == "goomba_duo":
+            self.entities.append({"type": "goomba", "x": start_x, "y": self.ground_y - 7, "squished": False, "squish_timer": 0})
+            self.entities.append({"type": "goomba", "x": start_x + 12, "y": self.ground_y - 7, "squished": False, "squish_timer": 0})
         elif pattern == "pipe":
             pipe_h = random.choice([6, 8])
             self.entities.append({"type": "pipe", "x": start_x, "y": self.ground_y - pipe_h, "h": pipe_h})
@@ -167,15 +186,25 @@ class MarioRunnerPlugin(BasePlugin):
         self.frame_count += 1
         speed = 1
 
-        # Parallax clouds
+        # Parallax clouds (1/3 speed)
         if self.frame_count % 3 == 0:
-            self.clouds = [((cx - 1) if cx > -12 else self.width + 4, cy) for cx, cy in self.clouds]
+            self.clouds = [((cx - 1) if cx > -12 else self.width + 6, cy) for cx, cy in self.clouds]
+
+        # Parallax background hills & bushes (1/2 speed)
+        if self.frame_count % 2 == 0:
+            for h in self.hills:
+                h["x"] -= 1
+                if h["x"] < -24:
+                    h["x"] = self.width + random.randint(10, 30)
+            for b in self.bushes:
+                b["x"] -= 1
+                if b["x"] < -20:
+                    b["x"] = self.width + random.randint(12, 36)
 
         # Scroll ground & entities
         self.scroll_x = (self.scroll_x + speed) % 8
         for ent in self.entities:
             if ent["type"] == "goomba" and not ent["squished"]:
-                # Goombas walk slightly faster toward Mario
                 ent["x"] -= (speed + (1 if self.frame_count % 2 == 0 else 0))
             else:
                 ent["x"] -= speed
@@ -195,11 +224,11 @@ class MarioRunnerPlugin(BasePlugin):
         # Remove off-screen or finished squished entities
         self.entities = [
             e for e in self.entities
-            if e["x"] > -14 and not (e["type"] == "goomba" and e["squished"] and e["squish_timer"] <= 0)
+            if e["x"] > -16 and not (e["type"] == "goomba" and e["squished"] and e["squish_timer"] <= 0)
         ]
 
-        # Keep world populated
-        if not self.entities or max(e["x"] for e in self.entities) < self.width + 10:
+        # Keep world populated ahead of right edge
+        if not self.entities or max(e["x"] for e in self.entities) < self.width + 18:
             self._spawn_next_chunk()
 
         # AI Jump Triggers (Pipes, Goombas, or unhit ? blocks)
@@ -255,7 +284,7 @@ class MarioRunnerPlugin(BasePlugin):
                     ):
                         ent["squished"] = True
                         ent["squish_timer"] = 8
-                        self.mario_vy = -2.2  # Little bounce off Goomba
+                        self.mario_vy = -2.3
                         self.score_coins += 1
 
             # Land on ground
@@ -291,6 +320,20 @@ class MarioRunnerPlugin(BasePlugin):
         draw.rectangle([x + 2, y, x + 7, y + 3], fill=self.CLOUD_WHITE)
         draw.rectangle([x, y + 1, x + 9, y + 3], fill=self.CLOUD_WHITE)
 
+    def _draw_hill(self, draw, x, h):
+        base_y = self.ground_y - 1
+        for dy in range(h):
+            span = h - dy
+            draw.line([x + dy, base_y - dy, x + h * 2 - dy, base_y - dy], fill=self.HILL_GREEN)
+        if h >= 7:
+            draw.point((x + h, base_y - h + 3), fill=self.HILL_SPOT)
+            draw.point((x + h - 2, base_y - h + 5), fill=self.HILL_SPOT)
+
+    def _draw_bush(self, draw, x, w):
+        base_y = self.ground_y - 1
+        draw.rectangle([x, base_y - 2, x + w, base_y], fill=self.BUSH_GREEN)
+        draw.rectangle([x + 2, base_y - 4, x + w - 2, base_y - 2], fill=self.BUSH_GREEN)
+
     def _draw_brick(self, draw, ent):
         x = int(ent["x"])
         y = int(ent["y"] + ent["bump_offset"])
@@ -305,7 +348,6 @@ class MarioRunnerPlugin(BasePlugin):
         x = int(ent["x"])
         y = int(ent["y"] + ent["bump_offset"])
 
-        # Pop-up spinning coin
         if ent["coin_y"] is not None:
             cy = int(ent["coin_y"])
             coin_w = 2 if (self.frame_count % 4 < 2) else 1
@@ -335,7 +377,6 @@ class MarioRunnerPlugin(BasePlugin):
         x = int(ent["x"])
         y = int(ent["y"])
         if ent["squished"]:
-            # Flat squished Goomba
             draw.rectangle([x + 1, self.ground_y - 3, x + 6, self.ground_y - 2], fill=(172, 80, 0))
             draw.rectangle([x, self.ground_y - 1, x + 7, self.ground_y - 1], fill=(0, 0, 0))
         else:
@@ -343,16 +384,18 @@ class MarioRunnerPlugin(BasePlugin):
             self._draw_sprite(draw, sprite, x, y)
 
     def _draw_hud(self, draw):
-        # Top-left live digital clock (e.g., 10:34)
+        # Top-left live digital clock
         if self.show_clock:
             now_str = datetime.now().strftime("%I:%M").lstrip("0")
             self._draw_tiny_text(draw, now_str, 2, 2, color=(255, 255, 255))
 
-        # Top-right coin icon + 2-digit counter
-        draw.rectangle([50, 2, 52, 5], fill=(252, 216, 0))
-        draw.point((51, 3), fill=(252, 252, 200))
+        # Top-right coin icon + 2-digit counter anchored to right edge (works for 64px & 128px)
+        coin_x = self.width - 14
+        text_x = self.width - 9
+        draw.rectangle([coin_x, 2, coin_x + 2, 5], fill=(252, 216, 0))
+        draw.point((coin_x + 1, 3), fill=(252, 252, 200))
         count_str = f"{self.score_coins % 100:02d}"
-        self._draw_tiny_text(draw, count_str, 55, 2, color=(255, 255, 255))
+        self._draw_tiny_text(draw, count_str, text_x, 2, color=(255, 255, 255))
 
     def display(self, force_clear=False):
         self._step_physics()
@@ -360,7 +403,11 @@ class MarioRunnerPlugin(BasePlugin):
         img = Image.new("RGB", (self.width, self.height), self.SKY)
         draw = ImageDraw.Draw(img)
 
-        # Clouds
+        # Parallax background hills, bushes, and clouds
+        for h in self.hills:
+            self._draw_hill(draw, h["x"], h["h"])
+        for b in self.bushes:
+            self._draw_bush(draw, b["x"], b["w"])
         for cx, cy in self.clouds:
             self._draw_cloud(draw, cx, cy)
 
@@ -389,7 +436,7 @@ class MarioRunnerPlugin(BasePlugin):
             sprite = self.MARIO_RUN_1 if (self.frame_count // 3) % 2 == 0 else self.MARIO_RUN_2
         self._draw_sprite(draw, sprite, self.mario_x, self.mario_y)
 
-        # Clock & Coin HUD
+        # HUD
         self._draw_hud(draw)
 
         self.display_manager.image = img

@@ -1,14 +1,9 @@
-# Super Mario Side-Scroller (`mario-runner`)
+# Super Mario Side-Scroller (128x32 & 64x32) for ChuckBuilds LEDMatrix
 
-A custom 64x32 side-scrolling Super Mario plugin for **ChuckBuilds/LEDMatrix** on Raspberry Pi.
+An animated side-scrolling Mario plugin optimized for **128x32** (dual chained 64x32 panels) and **64x32** RGB LED matrices.
 
 ## Features
-- Animated Mario running, jumping, stomping Goombas, and bumping brick and `?` blocks
-- Pop-up spinning coin animations with a live coin counter
-- Live 12-hour digital clock in the top-left sky (toggleable in settings)
-- Configurable animation speed and display duration via `config_schema.json`
-
-## Installation
-1. Open the **ChuckBuilds LEDMatrix Web UI** (`http://<your-pi-ip>:5000`).
-2. Go to **Plugin Manager -> Add Custom Plugin Repo**.
-3. Paste this GitHub repository URL and click **Install**.
+- **Ultrawide & Standard Support**: Dynamically scales across 128x32 and 64x32 panels with right-aligned coin counter HUD.
+- **Classic Gameplay Loop**: Mario runs, jumps over pipes, stomps Goombas, and bumps brick and `?` blocks to pop out spinning coins.
+- **Multi-Layer Parallax Scenery**: Scrolling clouds, distant green hills, and bushes.
+- **Live Digital Clock**: Optional 12-hour pixel clock in the top-left sky.
