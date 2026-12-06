@@ -1,0 +1,11 @@
+{
+  "id": "mario-runner",
+  "name": "Super Mario Side-Scroller",
+  "version": "1.1.0",
+  "author": "Custom",
+  "description": "64x32 side-scrolling Mario with Goombas, brick blocks, ? blocks, coin counter, and live digital clock.",
+  "entry_point": "manager.py",
+  "class_name": "MarioRunnerPlugin",
+  "compatible_versions": [">=2.0.0"],
+  "display_modes": ["mario-runner"]
+}
