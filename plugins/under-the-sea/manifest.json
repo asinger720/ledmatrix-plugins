@@ -1,0 +1,33 @@
+{
+  "id": "under-the-sea",
+  "name": "Under the Sea",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "A pixel-art aquarium: fish, a jellyfish, a sea turtle, a crab, swaying seaweed, bubbles and light rays.",
+  "entry_point": "manager.py",
+  "class_name": "UnderTheSeaPlugin",
+  "category": "art",
+  "tags": [
+    "animation",
+    "ocean",
+    "art",
+    "kids",
+    "ambient"
+  ],
+  "display_modes": [
+    "under-the-sea"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-05",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ],
+  "last_updated": "2026-12-05",
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ]
+}

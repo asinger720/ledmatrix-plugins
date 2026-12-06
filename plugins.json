@@ -131,6 +131,28 @@
       "screenshot": "",
       "latest_version": "1.1.0",
       "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "under-the-sea",
+      "name": "Under the Sea",
+      "description": "A pixel-art aquarium: fish, a jellyfish, a sea turtle, a crab, swaying seaweed, bubbles and light rays.",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "ocean",
+        "art",
+        "kids",
+        "ambient"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/under-the-sea",
+      "last_updated": "2026-12-05",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
     }
   ]
 }
