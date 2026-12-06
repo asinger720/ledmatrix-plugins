@@ -1,0 +1,112 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Tennis Match Configuration",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable or disable this plugin"
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 600,
+      "description": "Seconds to show the match in the rotation"
+    },
+    "speed": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.25,
+      "maximum": 3.0,
+      "description": "Game speed (1.0 = one point every 7 seconds)"
+    },
+    "fps": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 60,
+      "description": "Frames per second (lower it on a Pi Zero or older Pi)"
+    },
+    "court": {
+      "type": "string",
+      "enum": [
+        "hard",
+        "clay",
+        "grass"
+      ],
+      "default": "hard",
+      "description": "Court surface"
+    },
+    "player_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        30,
+        110,
+        230
+      ],
+      "description": "Left player's shirt color [R, G, B]"
+    },
+    "opponent_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        230,
+        60,
+        60
+      ],
+      "description": "Right player's shirt color [R, G, B]"
+    },
+    "hair_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        120,
+        75,
+        35
+      ],
+      "description": "Left player's hair color [R, G, B]"
+    },
+    "skin_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        255,
+        212,
+        178
+      ],
+      "description": "Left player's skin tone [R, G, B]"
+    },
+    "show_score": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the scoreboard (games, point score, sets) at the top"
+    }
+  }
+}

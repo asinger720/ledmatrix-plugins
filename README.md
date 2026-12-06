@@ -8,6 +8,7 @@ data and, optionally, Yahoo Fantasy). All work on any panel size (art is drawn f
 |---|---|---|
 | [Astronaut Float](plugins/astronaut-float) | An astronaut drifting through parallax stars, with planets and shooting stars | ![](previews/astronaut-float.gif) |
 | [Hoops Kid](plugins/hoops-kid) | A full-court pickup game with passes, threes, rebounds and a live score | ![](previews/hoops-kid.gif) |
+| [Tennis Match](plugins/tennis-match) | Serves, rallies, aces and winners with random points and real tennis scoring (deuce, games, sets) | ![](previews/tennis-match.gif) |
 | [Sunny Beach](plugins/sunny-beach) | Waves washing up the sand on a sunny day, with clouds, gulls, a palm tree and an umbrella | ![](previews/sunny-beach.gif) |
 | [Under the Sea](plugins/under-the-sea) | An aquarium with fish, a pulsing jellyfish, a sea turtle, a crab, swaying seaweed and a bubbling treasure chest | ![](previews/under-the-sea.gif) |
 | [Snow Day](plugins/snow-day) | A snowy village with a kid sledding, a snowman and smoking chimneys; day or night by the clock, with holiday lights and a sleigh in December | ![](previews/snow-day.gif) |

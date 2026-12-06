@@ -263,6 +263,27 @@
       "screenshot": "",
       "latest_version": "1.0.0",
       "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "tennis-match",
+      "name": "Tennis Match",
+      "description": "A side-on tennis match: serves, rallies, aces, winners, balls in the net and out, with random points and real scoring (15-30-40, deuce, advantage, games, sets).",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "tennis",
+        "sports",
+        "art"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/tennis-match",
+      "last_updated": "2026-12-05",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
     }
   ]
 }
