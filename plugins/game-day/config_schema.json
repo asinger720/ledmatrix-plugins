@@ -147,8 +147,5 @@
       "description": "How often to update fantasy scores (every 60 s while one of your teams in that sport is playing)"
     }
   },
-  "required": [
-    "enabled"
-  ],
   "additionalProperties": false
 }

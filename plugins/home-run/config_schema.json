@@ -146,8 +146,5 @@
       "description": "Flash HOME RUN! after it lands"
     }
   },
-  "required": [
-    "enabled"
-  ],
   "additionalProperties": false
 }

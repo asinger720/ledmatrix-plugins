@@ -142,8 +142,5 @@
       "description": "Number of days color [R, G, B]"
     }
   },
-  "required": [
-    "enabled"
-  ],
   "additionalProperties": false
 }

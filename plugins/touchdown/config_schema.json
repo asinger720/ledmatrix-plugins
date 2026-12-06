@@ -156,8 +156,5 @@
       "description": "Flash TOUCHDOWN! after the score"
     }
   },
-  "required": [
-    "enabled"
-  ],
   "additionalProperties": false
 }
