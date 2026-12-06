@@ -8,9 +8,13 @@
     },
     "suit": {
       "type": "string",
-      "enum": ["classic", "miles", "symbiote"],
       "default": "classic",
-      "description": "Spider-Man suit style: classic (Red/Blue), miles (Black/Red), or symbiote (Black/White)"
+      "enum": [
+        "classic",
+        "miles",
+        "symbiote"
+      ],
+      "description": "Spider-Man suit style (classic, miles, symbiote)"
     },
     "show_clock": {
       "type": "boolean",

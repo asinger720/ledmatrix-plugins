@@ -4,9 +4,8 @@ from datetime import datetime
 from PIL import Image, ImageDraw
 from src.plugin_system.base_plugin import BasePlugin
 
-
-class SpidermanSwingerPlugin(BasePlugin):
-    """64x32 Spider-Man web-swinging, web-zipping, and spire-perching plugin for LEDMatrix."""
+class SpiderManSwingerPlugin(BasePlugin):
+    """128x32 & 64x32 Spider-Man web-swinging plugin with NYC bridge, helicopter, 7 moves, and suits."""
 
     def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
@@ -15,108 +14,143 @@ class SpidermanSwingerPlugin(BasePlugin):
         self.show_clock = bool(self.config.get("show_clock", True))
         self.suit = str(self.config.get("suit", "classic")).lower()
 
-        self.width = getattr(self.display_manager, "width", 64)
+        self.width = getattr(self.display_manager, "width", 128)
         self.height = getattr(self.display_manager, "height", 32)
+        self.is_ultrawide = self.width >= 96
 
-        # Night sky & city colors
-        self.SKY_TOP = (6, 10, 28)
-        self.SKY_BOTTOM = (18, 24, 58)
-        self.MOON_COLOR = (252, 244, 196)
-        self.STAR_DIM = (110, 125, 175)
-        self.STAR_BRIGHT = (235, 240, 255)
+        # Night Sky & City Colors
+        self.SKY_TOP = (6, 10, 26)
+        self.SKY_MID = (12, 18, 42)
+        self.SKY_LOW = (22, 28, 58)
+        self.MOON_COLOR = (252, 248, 210)
+        self.STAR_DIM = (110, 125, 165)
+        self.STAR_BRIGHT = (245, 248, 255)
 
-        self.BG_BLDG = (16, 22, 46)
-        self.BG_WIN = (65, 75, 115)
-
-        self.FG_BLDG = (24, 30, 56)
-        self.FG_EDGE = (42, 52, 88)
-        self.FG_SPIRE = (70, 82, 125)
-        self.WIN_LIT = (252, 212, 72)
-        self.WIN_OFF = (14, 18, 36)
-
+        self.BG_BLDG = (18, 24, 48)
+        self.BG_WIN = (65, 75, 110)
+        self.BRIDGE_COLOR = (26, 34, 62)
+        self.BRIDGE_LIGHT = (240, 190, 90)
+        self.FG_BLDG = (10, 14, 28)
+        self.FG_EDGE = (32, 42, 74)
+        self.WIN_LIT = (252, 212, 85)
+        self.WIN_COOL = (150, 210, 252)
         self.WEB_COLOR = (235, 242, 255)
-        self.ZIP_LINE_COLOR = (195, 225, 255)
+        self.WEB_SHADOW = (140, 160, 195)
 
-        # Suit palettes
-        self.SUIT_PALETTES = {
+        # Suit Palettes
+        SUIT_PALETTES = {
             "classic": {
-                "P": (228, 16, 24),    # Primary red
-                "S": (16, 68, 216),    # Secondary blue
-                "E": (255, 255, 255),  # Eyes white
-                "O": (12, 12, 20),     # Outline/webbing
+                "P": (225, 24, 24),   # Primary Red
+                "S": (22, 68, 195),   # Secondary Blue
+                "E": (255, 255, 255), # White Eyes
+                "L": (15, 15, 25),    # Dark outline/trim
             },
             "miles": {
-                "P": (18, 18, 24),     # Primary black
-                "S": (224, 16, 28),    # Secondary red trim/webbing
-                "E": (255, 255, 255),  # Eyes white
-                "O": (224, 16, 28),    # Red accents
+                "P": (220, 24, 34),   # Red Mask/Webbing Accent
+                "S": (18, 18, 24),    # Stealth Black Suit
+                "E": (255, 255, 255), # White Eyes
+                "L": (140, 15, 25),   # Dark Red Trim
             },
             "symbiote": {
-                "P": (14, 14, 20),     # Primary jet black
-                "S": (245, 245, 255),  # White chest/back emblem
-                "E": (255, 255, 255),  # Large white eyes
-                "O": (40, 44, 62),     # Subtle dark sheen
+                "P": (20, 20, 28),    # Symbiote Black
+                "S": (34, 36, 48),    # Charcoal Shading
+                "E": (255, 255, 255), # Large White Eyes
+                "L": (220, 225, 240), # White Chest/Hand Accent
             },
         }
-        self.palette = self.SUIT_PALETTES.get(self.suit, self.SUIT_PALETTES["classic"])
+        self.PALETTE = SUIT_PALETTES.get(self.suit, SUIT_PALETTES["classic"])
 
-        # 7x8 Spider-Man Sprites
+        # 1. Pendulum Swing Pose (7x7)
         self.SPIDEY_SWING = [
             ".....PP",
             "...PPPE",
             "..PPSSP",
-            ".PPSSPP",
-            "PP.SS..",
-            "S..SS..",
-            "..S..S.",
-            ".P....P",
-        ]
-
-        self.SPIDEY_FLIP_1 = [
-            "..PPP..",
-            ".PPPE..",
-            ".PPSSP.",
-            "PPSSSPP",
-            ".SSSSS.",
-            "..S.S..",
-            ".P...P.",
+            ".PSSSP.",
+            "SS..SS.",
+            "S....S.",
             ".......",
         ]
 
-        self.SPIDEY_FLIP_2 = [
-            ".......",
-            ".P...P.",
-            "..S.S..",
-            ".SSSSS.",
-            "PPSSSPP",
-            ".PPSSP.",
-            "..EPPP.",
-            "..PPP..",
+        # 2. Outstretched Aerial Glide Pose (8x6)
+        self.SPIDEY_GLIDE = [
+            "....PPPE",
+            "..PPPPPP",
+            "SSSSSSP.",
+            "S..SS...",
+            "....S...",
+            "........",
         ]
 
+        # 3. Headfirst Swan Dive Pose (6x8)
+        self.SPIDEY_DIVE = [
+            ".S..S.",
+            ".SSSS.",
+            "..SSP.",
+            ".PPPP.",
+            "PPPEPP",
+            "P.PP.P",
+            "..EE..",
+            "......",
+        ]
+
+        # 4. Horizontal Web-Zip Dash Pose (8x5)
         self.SPIDEY_ZIP = [
-            "....PPP",
-            "...PPPE",
-            "..PPSSP",
-            "PPSSSSP",
-            ".PPSS..",
-            "..S..S.",
-            ".P....P",
-            ".......",
+            ".....PPE",
+            "PPPPPPPP",
+            "SSSSSSP.",
+            "S..SS...",
+            "........",
         ]
 
+        # 5. Tuck Somersault Flip Frames (6x6)
+        self.SPIDEY_FLIP_1 = [
+            "..PPE.",
+            ".PPPP.",
+            "PSSSP.",
+            ".SSSS.",
+            "..SS..",
+            "......",
+        ]
+        self.SPIDEY_FLIP_2 = [
+            "..SS..",
+            ".SSSS.",
+            "PSSSP.",
+            ".PPPP.",
+            "..EPP.",
+            "......",
+        ]
+
+        # 6. Rooftop Parkour Run Frames (6x7)
+        self.SPIDEY_RUN_1 = [
+            "..PPE.",
+            ".PPPP.",
+            "PSSSPP",
+            ".SSSS.",
+            "S..SS.",
+            "....S.",
+            "......",
+        ]
+        self.SPIDEY_RUN_2 = [
+            "..PPE.",
+            ".PPPP.",
+            ".PSSSP",
+            ".SSSS.",
+            "..SS..",
+            ".S..S.",
+            "......",
+        ]
+
+        # 7. Crouched Spire Perch Pose (6x6)
         self.SPIDEY_PERCH = [
-            "..PPP..",
-            ".PPPE..",
-            ".PPSSP.",
-            "PPSSSPP",
-            "P.SSS.P",
-            ".S...S.",
-            "P.....P",
-            ".......",
+            "..PPE.",
+            ".PPPP.",
+            "PSSSPP",
+            "S.SS.S",
+            "SS..SS",
+            "......",
         ]
 
-        # 3x5 Pixel Font for digital clock
+        # Tiny 3x5 Pixel Font
         self.DIGITS = {
             "0": ["111", "101", "101", "101", "111"],
             "1": ["010", "110", "010", "010", "111"],
@@ -132,216 +166,228 @@ class SpidermanSwingerPlugin(BasePlugin):
         }
 
         self.frame_count = 0
+
+        # Stars spread across full width
+        star_count = 24 if self.is_ultrawide else 12
         self.stars = [
-            (6, 4, 0), (19, 2, 1), (31, 6, 0), (44, 3, 1),
-            (51, 8, 0), (14, 9, 1), (37, 2, 0), (26, 8, 1),
+            (random.randint(2, self.width - 3), random.randint(1, 13), random.randint(0, 20))
+            for _ in range(star_count)
         ]
 
-        # Background parallax skyscrapers
-        self.bg_buildings = [
-            {"x": 0, "w": 11, "h": 15},
-            {"x": 13, "w": 14, "h": 19},
-            {"x": 30, "w": 10, "h": 13},
-            {"x": 42, "w": 15, "h": 18},
-            {"x": 59, "w": 12, "h": 14},
-        ]
+        # Distant Suspension Bridge (visible on ultrawide or far right)
+        self.bridge_x = 68 if self.is_ultrawide else 48
 
-        # Foreground skyscrapers (some with spires for perching)
+        # Distant Patrol Helicopter
+        self.heli_x = float(self.width - 24)
+        self.heli_y = 6
+
+        # Background parallax skyline
+        self.bg_buildings = []
+        bx = 0
+        while bx < self.width + 30:
+            bw = random.randint(10, 16)
+            bh = random.randint(11, 21)
+            self.bg_buildings.append({"x": bx, "w": bw, "h": bh})
+            bx += bw + random.randint(1, 4)
+
+        # Foreground skyscrapers
         self.fg_buildings = []
-        self._init_fg_buildings()
+        fx = 0
+        while fx < self.width + 45:
+            self.fg_buildings.append(self._make_fg_building(fx))
+            fx += self.fg_buildings[-1]["w"] + random.randint(8, 15)
 
-        # Spider-Man state machine: "swing", "air", "zip", "perch"
+        # Spider-Man Traversal State Machine
+        # States: "swing", "glide", "dive", "flip", "zip", "run", "perch"
+        self.spidey_x = 24.0 if self.is_ultrawide else 14.0
+        self.spidey_y = 14.0
+        self.spidey_vy = 0.0
         self.state = "swing"
-        self.spidey_x = 18.0
-        self.spidey_y = 16.0
-        self.vx = 1.6
-        self.vy = 0.0
-
-        self.anchor_x = 34.0
-        self.anchor_y = 5.0
-        self.rope_len = 15.0
-        self.swing_angle = -0.65
-        self.swing_omega = 0.13
-
+        self.state_timer = 0
         self.target_bldg = None
-        self.perch_timer = 0
-        self.zip_target_x = 0.0
-        self.zip_target_y = 0.0
+        self.anchor_offset_x = 4
+        self.anchor_y = 4
+        self.rope_len = 13.0
+        self.swing_angle = -0.65
+        self.swing_omega = 0.12
 
-    def _make_building(self, x, force_spire=None):
-        w = random.randint(10, 14)
-        has_spire = random.choice([True, False, False]) if force_spire is None else force_spire
-        h = random.randint(12, 18) if has_spire else random.randint(10, 21)
-        spire_h = random.randint(3, 5) if has_spire else 0
+        self._attach_next_web(prefer_zip=False)
+
+    def _make_fg_building(self, x):
+        w = random.randint(13, 21)
+        h = random.randint(11, 21)
+        has_spire = random.choice([True, False, False]) and h <= 18
         windows = []
         top_y = self.height - h
         for wy in range(top_y + 2, self.height - 2, 3):
-            for wx in range(x + 2, x + w - 2, 3):
-                windows.append((wx - x, wy - top_y, random.random() < 0.55))
+            for wx in range(2, w - 2, 3):
+                if random.random() < 0.58:
+                    windows.append((wx, wy, random.choice([self.WIN_LIT, self.WIN_LIT, self.WIN_COOL])))
         return {
             "x": float(x),
             "w": w,
             "h": h,
-            "spire_h": spire_h,
+            "has_spire": has_spire,
             "windows": windows,
         }
-
-    def _init_fg_buildings(self):
-        cursor = -4
-        idx = 0
-        while cursor < self.width + 32:
-            b = self._make_building(cursor, force_spire=(idx % 3 == 1))
-            self.fg_buildings.append(b)
-            cursor += b["w"] + random.randint(6, 11)
-            idx += 1
 
     def update(self):
         pass
 
-    def _find_next_anchor_building(self, min_x=24):
-        candidates = [b for b in self.fg_buildings if (b["x"] + b["w"] // 2) >= min_x]
+    def _find_anchor_building(self, min_dx=6, max_dx=46):
+        candidates = [
+            b for b in self.fg_buildings
+            if min_dx <= (b["x"] + b["w"] // 2 - self.spidey_x) <= max_dx
+        ]
         if candidates:
-            return min(candidates, key=lambda b: b["x"])
-        return None
+            return candidates[0]
+        ahead = [b for b in self.fg_buildings if b["x"] + b["w"] > self.spidey_x + 4]
+        return ahead[0] if ahead else self.fg_buildings[0]
 
-    def _step_simulation(self):
+    def _attach_next_web(self, prefer_zip=False):
+        target = self._find_anchor_building()
+        self.target_bldg = target
+        self.anchor_offset_x = target["w"] // 2
+        bldg_top = self.height - target["h"]
+
+        if prefer_zip or (self.spidey_y > 19 and random.random() < 0.45):
+            self.state = "zip"
+            self.state_timer = 13
+            self.anchor_y = max(4, bldg_top - (3 if target["has_spire"] else 0))
+            return
+
+        self.state = "swing"
+        self.anchor_y = max(3, bldg_top - (3 if target["has_spire"] else 0))
+        ax = target["x"] + self.anchor_offset_x
+        dx = self.spidey_x - ax
+        dy = max(6.0, self.spidey_y - self.anchor_y)
+        self.rope_len = max(10.0, min(17.0, math.hypot(dx, dy)))
+        self.swing_angle = max(-0.85, min(-0.30, math.atan2(dx, dy)))
+        self.swing_omega = 0.115
+
+    def _step_physics(self):
         self.frame_count += 1
-        scroll_dx = 1.1 if self.state != "perch" else 0.0
 
-        # Scroll background layer slowly
-        if self.frame_count % 2 == 0 and scroll_dx > 0:
+        # Parallax background skyline & bridge
+        if self.frame_count % 3 == 0:
+            self.bridge_x -= 1
+            if self.bridge_x < -46:
+                self.bridge_x = self.width + 18
             for b in self.bg_buildings:
                 b["x"] -= 1
-            if self.bg_buildings and self.bg_buildings[0]["x"] + self.bg_buildings[0]["w"] < 0:
+            if self.bg_buildings and self.bg_buildings[0]["x"] + self.bg_buildings[0]["w"] < -2:
                 self.bg_buildings.pop(0)
-                last_x = max(b["x"] + b["w"] for b in self.bg_buildings)
+                last = self.bg_buildings[-1]
                 self.bg_buildings.append({
-                    "x": last_x + random.randint(2, 5),
-                    "w": random.randint(10, 15),
-                    "h": random.randint(12, 19),
+                    "x": last["x"] + last["w"] + random.randint(1, 4),
+                    "w": random.randint(10, 16),
+                    "h": random.randint(11, 21),
                 })
 
-        # Scroll foreground buildings & anchor
+        # Patrol helicopter movement
+        if self.frame_count % 2 == 0:
+            self.heli_x -= 0.5
+            if self.heli_x < -14:
+                self.heli_x = float(self.width + 12)
+
+        # Foreground city scroll speed varies slightly by move
+        fg_speed = 1.65 if self.state == "zip" else (0.0 if self.state == "perch" else 1.0)
         for b in self.fg_buildings:
-            b["x"] -= scroll_dx
-        self.anchor_x -= scroll_dx
-        self.zip_target_x -= scroll_dx
+            b["x"] -= fg_speed
 
-        if self.fg_buildings and self.fg_buildings[0]["x"] + self.fg_buildings[0]["w"] < -8:
+        if self.fg_buildings and self.fg_buildings[0]["x"] + self.fg_buildings[0]["w"] < -12:
             self.fg_buildings.pop(0)
-            last_end = max(b["x"] + b["w"] for b in self.fg_buildings)
-            self.fg_buildings.append(self._make_building(last_end + random.randint(6, 11)))
+            last = self.fg_buildings[-1]
+            next_x = last["x"] + last["w"] + random.randint(8, 15)
+            self.fg_buildings.append(self._make_fg_building(next_x))
 
-        # State transitions & physics
-        if self.state == "swing":
-            # Pendulum motion
-            gravity_term = -0.016 * math.sin(self.swing_angle)
-            self.swing_omega += gravity_term
+        # --- STATE MACHINE ---
+        if self.state == "swing" and self.target_bldg is not None:
+            ax = self.target_bldg["x"] + self.anchor_offset_x
+            gravity_torque = -0.015 * math.sin(self.swing_angle)
+            self.swing_omega += gravity_torque
             self.swing_angle += self.swing_omega
 
-            self.spidey_x = self.anchor_x + self.rope_len * math.sin(self.swing_angle) - 3
-            self.spidey_y = self.anchor_y + self.rope_len * math.cos(self.swing_angle) - 4
+            self.spidey_y = self.anchor_y + self.rope_len * math.cos(self.swing_angle)
+            self.spidey_y = max(5.0, min(23.0, self.spidey_y))
 
-            # Release web at upswing apex
-            if self.swing_angle >= 0.62 or self.spidey_x >= 34:
-                self.vx = 1.4
-                self.vy = -1.7
-                next_b = self._find_next_anchor_building(min_x=30)
-                if next_b and next_b["spire_h"] > 0 and random.random() < 0.45:
-                    # Perch on upcoming spire
-                    self.target_bldg = next_b
-                    self.state = "air"
-                elif next_b and random.random() < 0.40:
-                    # Web-zip horizontally toward tall facade
-                    self.target_bldg = next_b
-                    self.zip_target_x = next_b["x"] + 2
-                    self.zip_target_y = max(7.0, float(self.height - next_b["h"] + 2))
-                    self.state = "zip"
+            if self.swing_angle >= 0.42 or ax < self.spidey_x - 6:
+                self.spidey_vy = -1.65
+                roll = random.random()
+                if roll < 0.22:
+                    self.state = "flip"
+                    self.state_timer = 14
                 else:
-                    self.target_bldg = next_b
-                    self.state = "air"
+                    self.state = "glide"
+                    self.state_timer = 16
 
-        elif self.state == "air":
-            # Mid-air somersault arc
-            self.spidey_x += (self.vx - scroll_dx * 0.65)
-            self.spidey_y += self.vy
-            self.vy += 0.16
+        elif self.state == "glide":
+            self.spidey_y += self.spidey_vy
+            self.spidey_vy += 0.13
+            self.state_timer -= 1
 
-            # Check if landing on a spire perch
-            if self.target_bldg and self.target_bldg["spire_h"] > 0:
-                spire_x = self.target_bldg["x"] + self.target_bldg["w"] // 2
-                spire_top_y = self.height - self.target_bldg["h"] - self.target_bldg["spire_h"]
-                if abs((self.spidey_x + 3) - spire_x) <= 4 and self.vy > 0 and self.spidey_y + 6 >= spire_top_y:
-                    self.spidey_x = spire_x - 3
-                    self.spidey_y = spire_top_y - 6
-                    self.state = "perch"
-                    self.perch_timer = 18
+            for b in self.fg_buildings:
+                btop = self.height - b["h"]
+                if (
+                    b["x"] + 1 <= self.spidey_x + 3 <= b["x"] + b["w"] - 5
+                    and btop - 6 <= self.spidey_y <= btop - 3
+                    and self.spidey_vy > 0
+                    and b["w"] >= 15
+                ):
+                    self.spidey_y = float(btop - 6)
+                    self.spidey_vy = 0.0
+                    self.target_bldg = b
+                    self.state = "run"
                     return
 
-            # Attach new web line when descending
-            if self.vy > 0.35 or self.spidey_y > 18:
-                b = self._find_next_anchor_building(min_x=28)
-                if b:
-                    self.anchor_x = b["x"] + b["w"] // 2
-                    self.anchor_y = max(3.0, float(self.height - b["h"] - b["spire_h"]))
-                else:
-                    self.anchor_x = 46.0
-                    self.anchor_y = 4.0
+            if self.spidey_y <= 8.0 and self.spidey_vy > 0 and random.random() < 0.35:
+                self.state = "dive"
+                return
 
-                dx = (self.spidey_x + 3) - self.anchor_x
-                dy = (self.spidey_y + 2) - self.anchor_y
-                self.rope_len = max(11.0, min(18.0, math.hypot(dx, dy)))
-                self.swing_angle = max(-0.85, min(-0.35, math.atan2(dx, max(4.0, dy))))
-                self.swing_omega = 0.12
-                self.state = "swing"
+            if self.state_timer <= 0 or self.spidey_y >= 19.5:
+                self._attach_next_web(prefer_zip=(random.random() < 0.35))
 
-        elif self.state == "zip":
-            # High-speed straight-line web-zip toward anchor point
-            dx = self.zip_target_x - (self.spidey_x + 5)
-            dy = self.zip_target_y - (self.spidey_y + 2)
-            dist = math.hypot(dx, dy)
-            if dist <= 5.0 or self.spidey_x >= 38:
-                # Transition straight into a fresh swing off the zipped building
-                b = self._find_next_anchor_building(min_x=32)
-                if b:
-                    self.anchor_x = b["x"] + b["w"] // 2
-                    self.anchor_y = max(3.0, float(self.height - b["h"] - b["spire_h"]))
+        elif self.state == "dive":
+            self.spidey_y += self.spidey_vy
+            self.spidey_vy += 0.22
+            if self.spidey_y >= 20.5:
+                self._attach_next_web(prefer_zip=False)
+
+        elif self.state == "flip":
+            self.spidey_y += self.spidey_vy
+            self.spidey_vy += 0.16
+            self.state_timer -= 1
+            if self.state_timer <= 0 or self.spidey_y >= 19.0:
+                self._attach_next_web(prefer_zip=False)
+
+        elif self.state == "run" and self.target_bldg is not None:
+            btop = self.height - self.target_bldg["h"]
+            self.spidey_y = float(btop - 6)
+            if self.spidey_x >= self.target_bldg["x"] + self.target_bldg["w"] - 4:
+                self.spidey_vy = -1.45
+                self.state = "glide"
+                self.state_timer = 15
+
+        elif self.state == "zip" and self.target_bldg is not None:
+            ax = self.target_bldg["x"] + self.anchor_offset_x
+            target_y = max(4.0, float(self.anchor_y - 4))
+            self.spidey_y += (target_y - self.spidey_y) * 0.24
+            self.state_timer -= 1
+
+            if ax <= self.spidey_x + 4 or self.state_timer <= 0:
+                self.spidey_y = target_y
+                if self.target_bldg["has_spire"] or random.random() < 0.55:
+                    self.state = "perch"
+                    self.state_timer = 18
                 else:
-                    self.anchor_x = 48.0
-                    self.anchor_y = 4.0
-                self.rope_len = 14.0
-                self.swing_angle = -0.60
-                self.swing_omega = 0.13
-                self.state = "swing"
-            else:
-                step = 2.6
-                self.spidey_x += (dx / dist) * step - scroll_dx * 0.4
-                self.spidey_y += (dy / dist) * step
+                    self.state = "run"
 
         elif self.state == "perch":
-            # Crouched on spire tip surveying city
-            if self.target_bldg:
-                spire_x = self.target_bldg["x"] + self.target_bldg["w"] // 2
-                spire_top_y = self.height - self.target_bldg["h"] - self.target_bldg["spire_h"]
-                self.spidey_x = spire_x - 3
-                self.spidey_y = spire_top_y - 6
-
-            self.perch_timer -= 1
-            if self.perch_timer <= 0:
-                # Leap off spire into a web-zip or swing
-                b = self._find_next_anchor_building(min_x=int(self.spidey_x + 14))
-                if b:
-                    self.zip_target_x = b["x"] + 2
-                    self.zip_target_y = max(7.0, float(self.height - b["h"] + 2))
-                    self.state = "zip"
-                else:
-                    self.vx = 1.5
-                    self.vy = -1.6
-                    self.state = "air"
-
-        # Keep Spider-Man framed cleanly in viewport
-        self.spidey_x = max(6.0, min(38.0, self.spidey_x))
-        self.spidey_y = max(4.0, min(22.0, self.spidey_y))
+            self.state_timer -= 1
+            if self.state_timer <= 0:
+                self.spidey_vy = -1.4
+                self.state = "glide"
+                self.state_timer = 14
 
     def _draw_tiny_text(self, draw, text, x, y, color=(255, 255, 255)):
         cursor_x = x
@@ -356,97 +402,131 @@ class SpidermanSwingerPlugin(BasePlugin):
             else:
                 cursor_x += 2
 
-    def _draw_sprite(self, draw, sprite, x, y):
+    def _draw_sky_and_moon(self, draw):
+        draw.rectangle([0, 0, self.width - 1, 11], fill=self.SKY_TOP)
+        draw.rectangle([0, 12, self.width - 1, 22], fill=self.SKY_MID)
+        draw.rectangle([0, 23, self.width - 1, self.height - 1], fill=self.SKY_LOW)
+
+        for sx, sy, phase in self.stars:
+            twinkle = (self.frame_count + phase) % 24
+            color = self.STAR_BRIGHT if twinkle < 16 else self.STAR_DIM
+            draw.point((sx, sy), fill=color)
+
+        # Crescent Moon anchored near top-right corner
+        mx = self.width - 12
+        my = 3
+        draw.ellipse([mx, my, mx + 6, my + 6], fill=self.MOON_COLOR)
+        draw.ellipse([mx + 2, my - 1, mx + 8, my + 5], fill=self.SKY_TOP)
+
+    def _draw_bridge_and_heli(self, draw):
+        # Distant suspension bridge silhouette
+        bx = int(self.bridge_x)
+        deck_y = 24
+        if -45 < bx < self.width + 5:
+            # Road deck
+            draw.line([bx, deck_y, bx + 42, deck_y], fill=self.BRIDGE_COLOR)
+            # Two towers
+            for tx in (bx + 10, bx + 32):
+                draw.rectangle([tx, 13, tx + 1, self.height - 1], fill=self.BRIDGE_COLOR)
+            # Main suspension cables + warm bridge lights
+            for dx in range(11):
+                sag = int((dx - 5) ** 2 * 0.22)
+                draw.point((bx + 11 + dx * 2, 15 + sag), fill=self.BRIDGE_COLOR)
+                if dx % 2 == 0:
+                    draw.point((bx + 11 + dx * 2, deck_y - 1), fill=self.BRIDGE_LIGHT)
+
+        # Tiny distant patrol helicopter with blinking beacon & spinning rotor
+        hx = int(self.heli_x)
+        hy = int(self.heli_y)
+        if 0 <= hx < self.width - 8:
+            # Rotor blades
+            rotor_span = 4 if (self.frame_count % 2 == 0) else 2
+            draw.line([hx + 3 - rotor_span, hy, hx + 3 + rotor_span, hy], fill=(160, 175, 210))
+            # Fuselage & tail boom
+            draw.rectangle([hx + 1, hy + 1, hx + 4, hy + 2], fill=(45, 55, 85))
+            draw.line([hx + 5, hy + 1, hx + 7, hy + 1], fill=(45, 55, 85))
+            # Blinking red strobe
+            if (self.frame_count // 4) % 2 == 0:
+                draw.point((hx + 2, hy + 2), fill=(255, 50, 50))
+
+    def _draw_buildings(self, draw):
+        for b in self.bg_buildings:
+            x, w, h = int(b["x"]), b["w"], b["h"]
+            top = self.height - h
+            draw.rectangle([x, top, x + w - 1, self.height - 1], fill=self.BG_BLDG)
+            for wy in range(top + 3, self.height - 2, 4):
+                for wx in range(x + 2, x + w - 2, 3):
+                    if 0 <= wx < self.width:
+                        draw.point((wx, wy), fill=self.BG_WIN)
+
+        for b in self.fg_buildings:
+            x, w, h = int(b["x"]), b["w"], b["h"]
+            top = self.height - h
+            draw.rectangle([x, top, x + w - 1, self.height - 1], fill=self.FG_BLDG)
+            draw.line([x, top, x + w - 1, top], fill=self.FG_EDGE)
+            draw.line([x, top, x, self.height - 1], fill=self.FG_EDGE)
+
+            if b["has_spire"]:
+                sx = x + w // 2
+                draw.line([sx, top - 3, sx, top - 1], fill=self.FG_EDGE)
+                if (self.frame_count // 6) % 2 == 0:
+                    draw.point((sx, top - 4), fill=(255, 45, 45))
+
+            for wx_off, wy, wcolor in b["windows"]:
+                wx = x + wx_off
+                if 0 <= wx < self.width - 1:
+                    draw.rectangle([wx, wy, wx + 1, wy + 1], fill=wcolor)
+
+    def _draw_spidey(self, draw):
+        sx = int(self.spidey_x)
+        sy = int(self.spidey_y)
+
+        if self.state == "swing" and self.target_bldg is not None:
+            ax = int(self.target_bldg["x"] + self.anchor_offset_x)
+            ay = int(self.anchor_y)
+            hand_x, hand_y = sx + 5, sy + 1
+            draw.line([hand_x, hand_y + 1, ax, ay + 1], fill=self.WEB_SHADOW)
+            draw.line([hand_x, hand_y, ax, ay], fill=self.WEB_COLOR)
+            sprite = self.SPIDEY_SWING
+        elif self.state == "zip" and self.target_bldg is not None:
+            ax = int(self.target_bldg["x"] + self.anchor_offset_x)
+            ay = int(self.anchor_y)
+            hand_x, hand_y = sx + 6, sy + 1
+            draw.line([hand_x, hand_y, ax, ay], fill=self.WEB_COLOR)
+            draw.line([hand_x, hand_y + 1, ax, ay + 1], fill=self.WEB_SHADOW)
+            sprite = self.SPIDEY_ZIP
+        elif self.state == "dive":
+            sprite = self.SPIDEY_DIVE
+        elif self.state == "flip":
+            sprite = self.SPIDEY_FLIP_1 if (self.frame_count // 2) % 2 == 0 else self.SPIDEY_FLIP_2
+        elif self.state == "run":
+            sprite = self.SPIDEY_RUN_1 if (self.frame_count // 2) % 2 == 0 else self.SPIDEY_RUN_2
+        elif self.state == "perch":
+            sprite = self.SPIDEY_PERCH
+        else:
+            sprite = self.SPIDEY_GLIDE
+
         for r_idx, row in enumerate(sprite):
             for c_idx, ch in enumerate(row):
-                if ch in self.palette:
-                    px = int(x + c_idx)
-                    py = int(y + r_idx)
+                if ch in self.PALETTE:
+                    px, py = sx + c_idx, sy + r_idx
                     if 0 <= px < self.width and 0 <= py < self.height:
-                        draw.point((px, py), fill=self.palette[ch])
+                        draw.point((px, py), fill=self.PALETTE[ch])
 
     def display(self, force_clear=False):
-        self._step_simulation()
+        self._step_physics()
 
         img = Image.new("RGB", (self.width, self.height), self.SKY_TOP)
         draw = ImageDraw.Draw(img)
 
-        # Subtle night sky horizon gradient
-        for y in range(self.height):
-            t = y / float(self.height)
-            r = int(self.SKY_TOP[0] + (self.SKY_BOTTOM[0] - self.SKY_TOP[0]) * t)
-            g = int(self.SKY_TOP[1] + (self.SKY_BOTTOM[1] - self.SKY_TOP[1]) * t)
-            b = int(self.SKY_TOP[2] + (self.SKY_BOTTOM[2] - self.SKY_TOP[2]) * t)
-            draw.line([0, y, self.width - 1, y], fill=(r, g, b))
+        self._draw_sky_and_moon(draw)
+        self._draw_bridge_and_heli(draw)
+        self._draw_buildings(draw)
+        self._draw_spidey(draw)
 
-        # Twinkling stars
-        for sx, sy, phase in self.stars:
-            twinkle = ((self.frame_count // 6) + phase) % 2 == 0
-            draw.point((sx, sy), fill=self.STAR_BRIGHT if twinkle else self.STAR_DIM)
-
-        # Crescent moon in top-right sky
-        mx, my = 56, 4
-        draw.ellipse([mx, my, mx + 5, my + 5], fill=self.MOON_COLOR)
-        draw.ellipse([mx + 2, my - 1, mx + 6, my + 4], fill=self.SKY_TOP)
-
-        # Background skyline
-        for b in self.bg_buildings:
-            bx = int(b["x"])
-            by = self.height - b["h"]
-            draw.rectangle([bx, by, bx + b["w"] - 1, self.height - 1], fill=self.BG_BLDG)
-            for wy in range(by + 2, self.height - 2, 4):
-                for wx in range(bx + 2, bx + b["w"] - 2, 4):
-                    if 0 <= wx < self.width:
-                        draw.point((wx, wy), fill=self.BG_WIN)
-
-        # Foreground skyscrapers & spires
-        for b in self.fg_buildings:
-            bx = int(b["x"])
-            by = self.height - b["h"]
-            bw = b["w"]
-            draw.rectangle([bx, by, bx + bw - 1, self.height - 1], fill=self.FG_BLDG, outline=self.FG_EDGE)
-
-            # Rooftop spire
-            if b["spire_h"] > 0:
-                sx = bx + bw // 2
-                draw.line([sx, by - b["spire_h"], sx, by - 1], fill=self.FG_SPIRE)
-                # Blinking red aviation beacon on spire tip
-                if (self.frame_count // 5) % 2 == 0:
-                    draw.point((sx, by - b["spire_h"]), fill=(255, 45, 45))
-
-            # Building windows
-            for wx_off, wy_off, lit in b["windows"]:
-                wx = bx + wx_off
-                wy = by + wy_off
-                if 0 <= wx < self.width and 0 <= wy < self.height:
-                    draw.point((wx, wy), fill=self.WIN_LIT if lit else self.WIN_OFF)
-
-        # Web lines
-        hand_x = int(self.spidey_x + 6)
-        hand_y = int(self.spidey_y + 1)
-        if self.state == "swing":
-            draw.line([hand_x, hand_y, int(self.anchor_x), int(self.anchor_y)], fill=self.WEB_COLOR)
-        elif self.state == "zip":
-            draw.line([hand_x, hand_y, int(self.zip_target_x), int(self.zip_target_y)], fill=self.ZIP_LINE_COLOR)
-            # Speed streak behind Spider-Man during web-zip
-            draw.line([int(self.spidey_x - 3), int(self.spidey_y + 4), int(self.spidey_x - 1), int(self.spidey_y + 4)], fill=(140, 180, 240))
-
-        # Select Spider-Man sprite
-        if self.state == "swing":
-            sprite = self.SPIDEY_SWING
-        elif self.state == "zip":
-            sprite = self.SPIDEY_ZIP
-        elif self.state == "perch":
-            sprite = self.SPIDEY_PERCH
-        else:
-            sprite = self.SPIDEY_FLIP_1 if (self.frame_count // 3) % 2 == 0 else self.SPIDEY_FLIP_2
-
-        self._draw_sprite(draw, sprite, self.spidey_x, self.spidey_y)
-
-        # Live digital clock in top-left sky
         if self.show_clock:
             now_str = datetime.now().strftime("%I:%M").lstrip("0")
-            self._draw_tiny_text(draw, now_str, 2, 2, color=(255, 255, 255))
+            self._draw_tiny_text(draw, now_str, 2, 2, color=(240, 245, 255))
 
         self.display_manager.image = img
         self.display_manager.update_display()
