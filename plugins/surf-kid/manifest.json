@@ -1,0 +1,23 @@
+{
+  "id": "surf-kid",
+  "name": "Surf Kid",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "A pixel-art kid surfing a breaking wave: paddles in, carves, airs off the lip, gets barreled, then rides off with a shaka or wipes out.",
+  "entry_point": "manager.py",
+  "class_name": "SurfKidPlugin",
+  "category": "art",
+  "tags": ["animation", "surfing", "sports", "beach", "art"],
+  "display_modes": ["surf-kid"],
+  "config_schema": "config_schema.json",
+  "compatible_versions": [">=2.0.0"],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-11",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ],
+  "last_updated": "2026-12-11"
+}

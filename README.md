@@ -18,6 +18,7 @@ data and, optionally, Yahoo Fantasy). All work on any panel size (art is drawn f
 | [Poseidon's Sea](plugins/poseidons-sea) | A Greek ship on a rolling night sea, a sea serpent that surfaces and Poseidon's trident rising from the waves | ![](previews/poseidons-sea.gif) |
 | [Home Run](plugins/home-run) | A pitch, a home-run swing, and the ball followed to the wall as the outfielder leaps and misses | ![](previews/home-run.gif) |
 | [Touchdown](plugins/touchdown) | A deep pass or a run that goes the distance, followed to the end zone, with missed tackles and a spike | ![](previews/touchdown.gif) |
+| [Surf Kid](plugins/surf-kid) | A kid paddles into a wave and surfs it: carves, an air off the lip, a barrel, then a shaka or a wipeout | ![](previews/surf-kid.gif) |
 | [Game Day](plugins/game-day) | Your teams' live NBA/MLB/NFL games: big score (ChuckBuilds' look), then shrunk with scrolling stats; plus your Yahoo fantasy basketball matchup | ![](previews/game-day.gif) |
 
 ## Install
