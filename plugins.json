@@ -306,6 +306,26 @@
       "screenshot": "",
       "latest_version": "1.0.0",
       "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "sports-hour",
+      "name": "Sports Hour",
+      "description": "Runs the panel's sports schedule: during games only the games show; otherwise the fun plugins, clock and weather rotate, with a few minutes of sports scores and headlines at the top of every hour. Draws nothing itself.",
+      "author": "Adam",
+      "category": "utility",
+      "tags": [
+        "schedule",
+        "sports",
+        "automation"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/sports-hour",
+      "last_updated": "2026-12-11",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "id": "sports-hour",
+  "name": "Sports Hour",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "Runs the panel's sports schedule: during games only the games show; otherwise the fun plugins, clock and weather rotate, with a few minutes of sports scores and headlines at the top of every hour. Draws nothing itself.",
+  "entry_point": "manager.py",
+  "class_name": "SportsHourPlugin",
+  "category": "utility",
+  "tags": ["schedule", "sports", "automation"],
+  "display_modes": ["sports-hour"],
+  "config_schema": "config_schema.json",
+  "compatible_versions": [">=2.0.0"],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-11",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ]
+}

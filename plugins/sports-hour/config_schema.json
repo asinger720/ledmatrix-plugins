@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Sports Hour Configuration",
+  "description": "Shows the sports plugins only for a few minutes at the top of each hour when no game is live",
+  "additionalProperties": false,
+  "properties": {
+    "enabled": {"type": "boolean", "default": true, "description": "Enable or disable this plugin. Turning it off puts every plugin back on its day window."},
+    "update_minutes": {"type": "integer", "default": 5, "minimum": 1, "maximum": 30, "description": "Minutes of sports at the top of each hour"},
+    "day_start": {"type": "string", "default": "07:00", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$", "description": "Start of the day rotation (HH:MM)"},
+    "day_end": {"type": "string", "default": "21:00", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$", "description": "End of the day rotation (HH:MM); after this only the clock shows"},
+    "sports_only_during_update": {"type": "boolean", "default": true, "description": "Hide the fun plugins, weather and the rest during the hourly update so it's sports only"},
+    "sports_plugins": {
+      "type": "array",
+      "items": {"type": "string"},
+      "default": ["basketball-scoreboard", "baseball-scoreboard", "football-scoreboard", "news", "ledmatrix-leaderboard"],
+      "description": "Plugin ids shown only during the hourly update"
+    }
+  }
+}
