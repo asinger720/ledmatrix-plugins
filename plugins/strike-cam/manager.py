@@ -19,7 +19,7 @@ class StrikeCamPlugin(BasePlugin):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
         self._scene = None
         self._scene_size = None
-        self._start = time.monotonic()
+        self._t = 0.0             # scene time, advanced only while on screen
         self._last_frame = 0.0
         self._load_config(config)
 
@@ -53,7 +53,7 @@ class StrikeCamPlugin(BasePlugin):
         if self._scene is None or self._scene_size != size:
             self._scene = StrikeScene(size[0], size[1], speed=self.speed, show_hud=self.show_hud)
             self._scene_size = size
-            self._start = time.monotonic()
+            self._t = 0.0
         return self._scene
 
     # ---------------------------------------------------------- lifecycle
@@ -65,9 +65,12 @@ class StrikeCamPlugin(BasePlugin):
         # The high-FPS loop calls us ~125x/s; only draw at the configured rate.
         if not force_clear and now - self._last_frame < 1.0 / self.fps:
             return
+        dt = now - self._last_frame
         self._last_frame = now
+        # pick up where it left off after time off-screen
+        self._t += dt if dt < 0.5 else 1.0 / self.fps
         try:
-            frame = self._get_scene().render(now - self._start)
+            frame = self._get_scene().render(self._t)
             self.display_manager.image = frame
             self.display_manager.update_display()
         except Exception as e:  # never take down the rotation

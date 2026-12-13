@@ -80,6 +80,7 @@ class StrikeScene:
         self.yh = 7.0 * self.s
         self.rng = random.Random(seed)
         self.balls = []          # planned throws, appended as time goes on
+        self._base = 0.0         # scene time at which balls[0] starts
         self.frame_no = 0
         self.streak = 0
 
@@ -183,23 +184,17 @@ class StrikeScene:
         return b
 
     def _ball_at(self, t):
-        start = 0.0
-        i = 0
+        """The throw playing at scene time t, planning more frames as needed."""
         while True:
-            if i >= len(self.balls):
-                self.balls.extend(self._with_labels(self._plan_frame()))
-            b = self.balls[i]
-            if t < start + b["dur"]:
-                return b, t - start
-            start += b["dur"]
-            i += 1
-            if i > 40:              # keep the list short on long runs
-                drop = self.balls[:20]
-                self.balls = self.balls[20:]
-                i -= 20
-                # time already consumed is folded into a base offset
-                self._base = getattr(self, "_base", 0.0) + sum(x["dur"] for x in drop)
-                start -= sum(x["dur"] for x in drop)
+            start = self._base
+            for b in self.balls:
+                if t < start + b["dur"]:
+                    return b, t - start
+                start += b["dur"]
+            if len(self.balls) > 40:            # forget old throws
+                drop, self.balls = self.balls[:20], self.balls[20:]
+                self._base += sum(x["dur"] for x in drop)
+            self.balls.extend(self._with_labels(self._plan_frame()))
 
     def _with_labels(self, balls):
         for b in balls:
