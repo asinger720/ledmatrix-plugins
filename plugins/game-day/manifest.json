@@ -1,7 +1,7 @@
 {
   "id": "game-day",
   "name": "Game Day",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "author": "Adam",
   "description": "Your teams' live NBA, MLB and NFL games: the score full screen (ChuckBuilds' look when installed), then shrunk with scrolling box-score stats. Optionally every other live game in the leagues you pick. Plus your Yahoo fantasy basketball matchup.",
   "entry_point": "manager.py",
@@ -26,6 +26,12 @@
     ">=2.0.0"
   ],
   "versions": [
+    {
+      "version": "1.3.1",
+      "released": "2026-12-12",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "Smoother live clock: ESPN checks run in the background so the panel never freezes, and the clock doesn't jump back when ESPN trails."
+    },
     {
       "version": "1.3.0",
       "released": "2026-12-12",

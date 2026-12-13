@@ -202,13 +202,19 @@ class GameDayPlugin(BasePlugin):
         prev = self._clocks.get(gid)
         status = str(g.get("status_text") or "").lower()
         paused = any(w in status for w in ("half", "end of", "end ", "delay", "final"))
-        running = (prev is not None and secs < prev["secs"] - 0.05 and secs > 0 and not paused
+        same_period = prev is not None and prev["period"] == g.get("period")
+        running = (same_period and secs < prev["raw"] - 0.05 and secs > 0 and not paused
                    and g.get("is_live"))
-        if prev is not None and prev["secs"] == secs and prev["period"] == g.get("period"):
-            at = prev["at"]                 # unchanged: keep the time it was first seen
-        else:
-            at = now
-        self._clocks[gid] = {"secs": secs, "at": at, "running": running,
+        shown, at = secs, now
+        if same_period and prev["raw"] == secs:
+            shown, at = prev["secs"], prev["at"]     # unchanged: keep the time it was first seen
+        elif running and prev["running"]:
+            # ESPN trails what we've been ticking: carry on from the shown clock
+            # rather than jumping it back up by a second or two
+            cur = prev["secs"] - (now - prev["at"])
+            if 0 < secs - cur < 2.5:
+                shown = cur
+        self._clocks[gid] = {"secs": shown, "raw": secs, "at": at, "running": running,
                              "period": g.get("period"), "text": g.get("clock")}
 
     def _ticked(self, g):
@@ -281,8 +287,17 @@ class GameDayPlugin(BasePlugin):
             self.logger.warning("Game Day: Yahoo fantasy update failed: %s", e)
 
     def update(self):
+        """Kick off the ESPN/Yahoo checks in the background so a slow request
+        never freezes the live clock on the panel."""
         if requests is None:
             return
+        w = getattr(self, "_worker", None)
+        if w is not None and w.is_alive():
+            return
+        self._worker = threading.Thread(target=self._update_work, name="game-day-fetch", daemon=True)
+        self._worker.start()
+
+    def _update_work(self):
         now = time.time()
         try:
             fav_live = any(g.get("fav") and g.get("is_live") for g in self.games)
