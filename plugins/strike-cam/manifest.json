@@ -1,0 +1,32 @@
+{
+  "id": "strike-cam",
+  "name": "Strike Cam",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "Bowling from inside the ball: roll down the lane over the dots and arrows, hook into the pocket in slow motion and blast the pins. Strikes, splits, gutter balls and second-ball spares.",
+  "entry_point": "manager.py",
+  "class_name": "StrikeCamPlugin",
+  "category": "art",
+  "tags": [
+    "animation",
+    "bowling",
+    "sports",
+    "art"
+  ],
+  "display_modes": [
+    "strike-cam"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-12",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ],
+  "last_updated": "2026-12-12",
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ]
+}

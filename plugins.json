@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11",
+  "last_updated": "2026-12-12",
   "plugins": [
     {
       "id": "astronaut-float",
@@ -322,6 +322,27 @@
       "branch": "main",
       "plugin_path": "plugins/sports-hour",
       "last_updated": "2026-12-11",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "strike-cam",
+      "name": "Strike Cam",
+      "description": "Bowling from inside the ball: roll down the lane, hook into the pocket in slow motion and blast the pins. Strikes, splits, gutter balls and second-ball spares.",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "bowling",
+        "sports",
+        "art"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/strike-cam",
+      "last_updated": "2026-12-12",
       "verified": false,
       "screenshot": "",
       "latest_version": "1.0.0",
