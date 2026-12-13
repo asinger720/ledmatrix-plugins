@@ -14,6 +14,7 @@ Data comes from ESPN's public scoreboard and box scores (no API key) and,
 for fantasy, Yahoo's Fantasy Sports API after a one-time sign-in.
 """
 
+import math
 import os
 import sys
 import threading
@@ -61,6 +62,7 @@ class GameDayPlugin(BasePlugin):
         self._stats_at = {}             # game id -> last box-score fetch
         self._finals = {}               # game id -> (game dict, time it went final)
         self._scores = {}               # game id -> last seen score, to spot scoring
+        self._clocks = {}               # game id -> clock seen at the last polls, for ticking
         self._cards = {}                # game id -> (key, image)
         self._poll_at = 0.0
         self._renderer = None
@@ -94,6 +96,8 @@ class GameDayPlugin(BasePlugin):
         self.scroll_speed = float(config.get("scroll_speed", 36))
         self.stats_refresh = max(15.0, float(config.get("stats_refresh_seconds", 30)))
         self.final_minutes = float(config.get("show_final_minutes", 10))
+        self.live_poll = max(3.0, float(config.get("live_poll_seconds", 5)))
+        self.tick_clock = bool(config.get("tick_clock", True))
         self.use_cb = bool(config.get("use_chuckbuilds_scoreboard", True))
         self.fantasy_enabled = bool(config.get("fantasy_enabled", False))
         self.fantasy_refresh = max(60.0, float(config.get("fantasy_refresh_seconds", 120)))
@@ -117,7 +121,7 @@ class GameDayPlugin(BasePlugin):
         return self.display_duration
 
     def get_update_interval(self):
-        return 5.0
+        return 1.0
 
     # ------------------------------------------------------------ data
     def _fetch_json(self, url):
@@ -168,8 +172,67 @@ class GameDayPlugin(BasePlugin):
         for cache in (self._cards, self._scores, self._tick_off, self._stats_at, self.items):
             for gid in [k for k in cache if k not in keep]:
                 cache.pop(gid, None)
+        for g in found:
+            self._track_clock(g, now)
+        for gid in [k for k in self._clocks if k not in keep]:
+            self._clocks.pop(gid, None)
         with self._lock:
             self.games = found
+
+    # ------------------------------------------------------ live clock
+    @staticmethod
+    def _clock_secs(text):
+        """'4:12' -> 252.0, '45.3' -> 45.3, anything else -> None."""
+        t = str(text or "").strip()
+        try:
+            if ":" in t:
+                m, sec = t.split(":", 1)
+                return int(m) * 60 + float(sec)
+            return float(t) if t else None
+        except ValueError:
+            return None
+
+    def _track_clock(self, g, now):
+        """Remember the clock ESPN reported; it's running if it moved since the last poll."""
+        gid = g.get("id")
+        secs = self._clock_secs(g.get("clock"))
+        if not gid or secs is None or g.get("league") == "mlb":
+            self._clocks.pop(gid, None)
+            return
+        prev = self._clocks.get(gid)
+        status = str(g.get("status_text") or "").lower()
+        paused = any(w in status for w in ("half", "end of", "end ", "delay", "final"))
+        running = (prev is not None and secs < prev["secs"] - 0.05 and secs > 0 and not paused
+                   and g.get("is_live"))
+        if prev is not None and prev["secs"] == secs and prev["period"] == g.get("period"):
+            at = prev["at"]                 # unchanged: keep the time it was first seen
+        else:
+            at = now
+        self._clocks[gid] = {"secs": secs, "at": at, "running": running,
+                             "period": g.get("period"), "text": g.get("clock")}
+
+    def _ticked(self, g):
+        """The game with its clock counted down from the last poll, while it's running."""
+        c = self._clocks.get(g.get("id")) if self.tick_clock else None
+        if not c or not c["running"]:
+            return g
+        el = time.time() - c["at"]
+        if el <= 0 or el > self.live_poll * 3 + 5:      # stale data: don't run away
+            return g
+        left = max(0.0, c["secs"] - el)
+        if g.get("league") == "nba" and left < 60:
+            txt = "%.1f" % (int(left * 10) / 10.0)
+        else:
+            up = int(math.ceil(left - 1e-6))
+            txt = "%d:%02d" % (up // 60, up % 60)
+        if txt == c["text"]:
+            return g
+        g = dict(g)
+        old = str(c["text"] or "")
+        g["clock"] = txt
+        if old and old in str(g.get("status_text") or ""):
+            g["status_text"] = str(g["status_text"]).replace(old, txt, 1)
+        return g
 
     def _poll_stats(self, now):
         for g in list(self.games):
@@ -222,7 +285,8 @@ class GameDayPlugin(BasePlugin):
             return
         now = time.time()
         try:
-            interval = 20.0 if self.games else 90.0
+            fav_live = any(g.get("fav") and g.get("is_live") for g in self.games)
+            interval = self.live_poll if fav_live else (20.0 if self.games else 90.0)
             if now - self._poll_at >= interval:
                 self._poll_at = now
                 self._poll_games(now)
@@ -274,7 +338,7 @@ class GameDayPlugin(BasePlugin):
         if display_mode == "game-day-fantasy":
             return self._display_fantasy(force_clear)
         with self._lock:
-            games = list(self.games)
+            games = [self._ticked(g) for g in self.games]
         if not self.others_with_favs and any(g.get("fav") and not g.get("is_final")
                                              and g.get("status_text") != "FINAL" for g in games):
             games = [g for g in games if g.get("fav")]      # your teams have the floor while live

@@ -130,6 +130,20 @@
       "maximum": 180,
       "description": "Keep showing the final score and stats this many minutes after a game ends"
     },
+    "live_poll_seconds": {
+      "type": "number",
+      "default": 5,
+      "minimum": 3,
+      "maximum": 60,
+      "title": "Live update (seconds)",
+      "description": "How often to check ESPN while one of your teams is playing"
+    },
+    "tick_clock": {
+      "type": "boolean",
+      "default": true,
+      "title": "Tick the game clock",
+      "description": "Count the game clock down every second between updates while it's running (basketball and football)"
+    },
     "use_chuckbuilds_scoreboard": {
       "type": "boolean",
       "default": true,

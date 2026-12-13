@@ -101,6 +101,8 @@ your league's web address).
 | scroll_speed | 36 | Stats scroll speed |
 | stats_refresh_seconds | 30 | How often the box score is downloaded during a game |
 | show_final_minutes | 10 | Minutes to keep showing a finished game |
+| live_poll_seconds | 5 | How often to check ESPN while one of your teams is playing |
+| tick_clock | true | Count the game clock down every second between checks while it's running (NBA/NFL) |
 | use_chuckbuilds_scoreboard | true | Use ChuckBuilds' scoreboard look for the big score when installed |
 | fps | 30 | Frame rate |
 | fantasy_enabled | false | Show the Yahoo fantasy screen |
