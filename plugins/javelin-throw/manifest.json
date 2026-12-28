@@ -1,0 +1,33 @@
+{
+  "id": "javelin-throw",
+  "name": "Javelin",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "A pixel-art javelin throw: run up, plant and throw, then follow the javelin down the field until it sticks and quivers. Three throws, with the odd flat one.",
+  "entry_point": "manager.py",
+  "class_name": "JavelinPlugin",
+  "category": "art",
+  "tags": [
+    "animation",
+    "sports",
+    "art",
+    "field",
+    "javelin"
+  ],
+  "display_modes": [
+    "javelin-throw"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-28",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ],
+  "last_updated": "2026-12-28",
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ]
+}

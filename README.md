@@ -25,6 +25,8 @@ data and, optionally, Yahoo Fantasy). All work on any panel size (art is drawn f
 | [Triple Jump](plugins/triple-jump) | A sprint, then HOP, STEP and JUMP into the sand, each called out as it happens; three tries, with fouls and new bests | ![](previews/triple-jump.gif) |
 | [Discus](plugins/discus-throw) | Wind up, spin across the circle, then ride along with the disc over the distance lines until it lands; three throws, and the odd one in the net | ![](previews/discus-throw.gif) |
 | [Relay Race](plugins/relay-race) | A 4x100 relay with a staggered start, baton hand-offs in the exchange zones, lead changes and a sprint for the tape | ![](previews/relay-race.gif) |
+| [100 Meter Sprint](plugins/sprint-100) | A heat and then the final: out of the blocks, a running clock, lead changes and a slow-motion lunge for the tape | ![](previews/sprint-100.gif) |
+| [Javelin](plugins/javelin-throw) | Run up, plant and throw, then ride along with the javelin until it sticks in the grass and quivers; three throws, and the odd flat one | ![](previews/javelin-throw.gif) |
 | [Game Day](plugins/game-day) | Your teams' live NBA/MLB/NFL games: big score (ChuckBuilds' look), then shrunk with scrolling stats; plus your Yahoo fantasy basketball matchup | ![](previews/game-day.gif) |
 | [Sports Hour](plugins/sports-hour) | Runs the sports schedule: only games while one is live, sports scores and headlines for a few minutes each hour, fun plugins the rest of the day. Draws nothing itself | |
 

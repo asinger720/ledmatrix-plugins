@@ -1,0 +1,34 @@
+{
+  "id": "sprint-100",
+  "name": "100 Meter Sprint",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "A pixel-art 100 meter sprint: a heat, then the final, with starting blocks, a running clock, a slow-motion finish and your time on the board.",
+  "entry_point": "manager.py",
+  "class_name": "Sprint100Plugin",
+  "category": "art",
+  "tags": [
+    "animation",
+    "sports",
+    "art",
+    "track",
+    "sprint",
+    "running"
+  ],
+  "display_modes": [
+    "sprint-100"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-28",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ],
+  "last_updated": "2026-12-28",
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ]
+}

@@ -458,6 +458,51 @@
       "screenshot": "",
       "latest_version": "1.0.0",
       "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "sprint-100",
+      "name": "100 Meter Sprint",
+      "description": "A pixel-art 100 meter sprint: a heat, then the final, with starting blocks, a running clock, a slow-motion finish and your time on the board.",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "sports",
+        "art",
+        "track",
+        "sprint",
+        "running"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/sprint-100",
+      "last_updated": "2026-12-28",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "javelin-throw",
+      "name": "Javelin",
+      "description": "A pixel-art javelin throw: run up, plant and throw, then follow the javelin down the field until it sticks and quivers. Three throws, with the odd flat one.",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "sports",
+        "art",
+        "field",
+        "javelin"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/javelin-throw",
+      "last_updated": "2026-12-28",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
     }
   ]
 }
