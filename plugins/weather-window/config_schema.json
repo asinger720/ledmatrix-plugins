@@ -1,0 +1,141 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Weather Window Configuration",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable or disable this plugin"
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 600,
+      "description": "Seconds to show the weather in the rotation"
+    },
+    "location_city": {
+      "type": "string",
+      "default": "",
+      "title": "City",
+      "description": "Leave blank to use the location already set in the Weather plugin (or LEDMatrix's own)"
+    },
+    "location_state": {
+      "type": "string",
+      "default": "",
+      "title": "State/Province",
+      "description": "State or province; picks the right town when several share a name"
+    },
+    "location_country": {
+      "type": "string",
+      "default": "",
+      "title": "Country Code",
+      "description": "Two-letter country code, such as US"
+    },
+    "location_latitude": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90,
+      "x-advanced": true,
+      "title": "Latitude (optional)",
+      "description": "Exact latitude; with both set, the city is not looked up"
+    },
+    "location_longitude": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180,
+      "x-advanced": true,
+      "title": "Longitude (optional)",
+      "description": "Exact longitude; with both set, the city is not looked up"
+    },
+    "units": {
+      "type": "string",
+      "enum": [
+        "imperial",
+        "metric"
+      ],
+      "default": "imperial",
+      "description": "imperial = Fahrenheit and mph, metric = Celsius and km/h"
+    },
+    "show_condition": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the conditions in words under the temperature"
+    },
+    "show_high_low": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show today's high and low"
+    },
+    "show_feels_like": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the feels-like temperature (where it fits)"
+    },
+    "show_wind": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the wind speed when it is 10 mph or more (wide panels)"
+    },
+    "show_clock": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show the time"
+    },
+    "lightning": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show lightning bolts and a soft glow in thunderstorms"
+    },
+    "try_scene": {
+      "type": "string",
+      "enum": [
+        "off",
+        "clear",
+        "partly cloudy",
+        "cloudy",
+        "fog",
+        "rain",
+        "thunderstorm",
+        "icy rain",
+        "snow",
+        "blizzard"
+      ],
+      "default": "off",
+      "description": "Preview a background. The numbers stay real; set back to off for the real weather"
+    },
+    "try_time": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "day",
+        "sunset",
+        "night"
+      ],
+      "default": "auto",
+      "description": "Preview a time of day. Auto follows the real sunrise and sunset"
+    },
+    "speed": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.25,
+      "maximum": 3.0,
+      "description": "Animation speed (1.0 = normal)"
+    },
+    "fps": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 60,
+      "description": "Frames per second (lower it on a Pi Zero or older Pi)"
+    },
+    "weather_refresh": {
+      "type": "integer",
+      "default": 900,
+      "minimum": 300,
+      "maximum": 7200,
+      "description": "Seconds between weather checks"
+    }
+  }
+}

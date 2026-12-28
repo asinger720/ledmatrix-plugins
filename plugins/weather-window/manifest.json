@@ -1,0 +1,33 @@
+{
+  "id": "weather-window",
+  "name": "Weather Window",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "The weather outside, as the background: a full-panel animated scene of the current conditions (sun, clouds, rain, snow, fog, lightning, wind) that follows real sunrise and sunset, with the temperature over it. Free data, no API key.",
+  "entry_point": "manager.py",
+  "class_name": "WeatherWindowPlugin",
+  "category": "weather",
+  "tags": [
+    "weather",
+    "animation",
+    "forecast",
+    "art"
+  ],
+  "display_modes": [
+    "weather-window"
+  ],
+  "update_interval": 60,
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-28",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ],
+  "last_updated": "2026-12-28",
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ]
+}

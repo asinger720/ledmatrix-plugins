@@ -503,6 +503,27 @@
       "screenshot": "",
       "latest_version": "1.0.0",
       "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "weather-window",
+      "name": "Weather Window",
+      "description": "The weather outside, as the background: a full-panel animated scene of the current conditions (sun, clouds, rain, snow, fog, lightning, wind) that follows real sunrise and sunset, with the temperature over it. Free data, no API key.",
+      "author": "Adam",
+      "category": "weather",
+      "tags": [
+        "weather",
+        "animation",
+        "forecast",
+        "art"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/weather-window",
+      "last_updated": "2026-12-28",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
     }
   ]
 }
