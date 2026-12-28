@@ -7,6 +7,7 @@ of what it is doing right now, with the temperature written over it.
 - **Sun and moon:** cross the sky through the day and night; the moon shows its real phase
 - **Clouds:** more or fewer with the real cloud cover, drifting with the wind
 - **Rain, snow, icy rain, hail, fog and thunderstorms:** light to heavy, blown by the real wind
+- **Rain ahead:** when it is dry now, says when rain or snow is likely, such as RAIN 3PM 60%
 - **Snow on the ground:** the hills and the roof turn white when there is some
 
 Works on any panel size. Art is drawn for 32px-tall panels and doubled for
@@ -42,6 +43,8 @@ else to fill in.
 | show_high_low | true | Show today's high and low |
 | show_feels_like | true | Show the feels-like temperature (where it fits) |
 | show_wind | true | Show the wind speed when it is 10 mph or more (wide panels) |
+| show_rain_ahead | true | When it is dry now, show when rain or snow is likely in the next 12 hours, such as RAIN 3PM 60% |
+| rain_ahead_chance | 40 | How likely it must be (percent) before it is shown |
 | show_clock | false | Show the time |
 | lightning | true | Show lightning bolts and a soft glow in thunderstorms |
 | try_scene | off | Preview a background. The numbers stay real; set back to off for the real weather |

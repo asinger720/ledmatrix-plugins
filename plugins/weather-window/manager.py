@@ -68,7 +68,8 @@ class WeatherWindowPlugin(BasePlugin):
         self.lightning = bool(config.get("lightning", True))
         self.show = {k: bool(config.get("show_" + k, d)) for k, d in
                      (("condition", True), ("high_low", True), ("feels_like", True),
-                      ("wind", True), ("clock", False))}
+                      ("wind", True), ("rain_ahead", True), ("clock", False))}
+        self.rain_chance = max(10, min(100, int(config.get("rain_ahead_chance", 40))))
         self.try_scene = config.get("try_scene", "off")
         self.try_time = config.get("try_time", "auto")
         self._scene = None
@@ -163,10 +164,11 @@ class WeatherWindowPlugin(BasePlugin):
         try:
             lat, lon = self._coords(place)
             params = {
-                "latitude": lat, "longitude": lon, "timezone": "auto", "forecast_days": 1,
+                "latitude": lat, "longitude": lon, "timezone": "auto", "forecast_days": 2,
                 "temperature_unit": "fahrenheit", "wind_speed_unit": "mph",
                 "current": "temperature_2m,apparent_temperature,weather_code,cloud_cover,"
                            "wind_speed_10m,wind_direction_10m,snow_depth",
+                "hourly": "precipitation_probability,weather_code,temperature_2m",
                 "daily": "temperature_2m_max,temperature_2m_min,sunrise,sunset"}
             r = requests.get(FORECAST_URL, timeout=10, params=params)
             if r.status_code == 400:              # snow depth isn't offered everywhere
@@ -197,8 +199,35 @@ class WeatherWindowPlugin(BasePlugin):
             "wind": float(c.get("wind_speed_10m") or 0), "dir": float(c.get("wind_direction_10m") or 0),
             "snow": float(c.get("snow_depth") or 0),        # metres on the ground
             "high": _number(d["temperature_2m_max"][0]), "low": _number(d["temperature_2m_min"][0]),
+            "ahead": WeatherWindowPlugin._ahead(j.get("hourly") or {}),
             "rise": minutes(d["sunrise"][0]), "set": minutes(d["sunset"][0]),
         }
+
+    @staticmethod
+    def _ahead(h):
+        """[[local hour, chance %, word]] for each forecast hour."""
+        times, probs = h.get("time") or [], h.get("precipitation_probability") or []
+        codes, temps = h.get("weather_code") or [], h.get("temperature_2m") or []
+        out = []
+        # Open-Meteo's chance covers the hour BEFORE its time, so 3-4pm is in the 4pm entry
+        for i in range(min(len(times), len(codes), len(temps), len(probs) - 1)):
+            kind = classify(codes[i])[0]
+            word = {"storm": "STORM", "snow": "SNOW", "sleet": "ICE", "rain": "RAIN"}.get(kind)
+            if word is None:                      # a chance, though the hour itself looks dry
+                word = "SNOW" if temps[i] is not None and temps[i] <= 32 else "RAIN"
+            out.append([times[i], int(probs[i + 1] or 0), word])
+        return out
+
+    def _rain_ahead(self, now):
+        """'RAIN 3PM 60%' for the first likely hour in the next 12, else None."""
+        now = now.replace(tzinfo=None)
+        for when, chance, word in self.data.get("ahead") or []:
+            t = datetime.fromisoformat(when)
+            if chance < self.rain_chance or t + timedelta(hours=1) <= now or t > now + timedelta(hours=12):
+                continue
+            at = "SOON" if t <= now else "%d%s" % (t.hour % 12 or 12, "AM" if t.hour < 12 else "PM")
+            return "%s %s" % (word, at), "%d%%" % chance
+        return None
 
     # -------------------------------------------------------- what to draw
     def _deg(self, f):
@@ -249,12 +278,19 @@ class WeatherWindowPlugin(BasePlugin):
             # the forecast can lag the thermometer; never show a high below the current temp
             hi, lo = "H" + self._deg(max(d["high"], d["temp"])), "L" + self._deg(min(d["low"], d["temp"]))
             details += [hi + " " + lo] if wide else [hi, lo]
+        real_kind = classify(d["code"])[0]
+        ahead = self._rain_ahead(now) if self.show["rain_ahead"] and real_kind in ("clear", "fog") else None
+        label = label if self.show["condition"] else ""
+        if ahead and wide:
+            details.append(" ".join(ahead))
+        elif ahead and (not label or int(time.monotonic() / 5) % 2):
+            label = ahead[0]                      # small panel: takes turns with the conditions
         if self.show["feels_like"] and d["feels"] is not None:
             details.append(("FEELS " if wide else "F") + self._deg(d["feels"]))
         if self.show["wind"] and wide and d["wind"] >= 10:
             details.append("WIND %d" % round(d["wind"] * (1.609 if self.metric else 1)))
         return wx, {"temp": self._deg(d["temp"]), "details": details,
-                    "label": label if self.show["condition"] else ""}
+                    "label": label}
 
     def _get_scene(self):
         dm = self.display_manager

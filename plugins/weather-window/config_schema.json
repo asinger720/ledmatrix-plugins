@@ -78,6 +78,18 @@
       "default": true,
       "description": "Show the wind speed when it is 10 mph or more (wide panels)"
     },
+    "show_rain_ahead": {
+      "type": "boolean",
+      "default": true,
+      "description": "When it is dry now, show when rain or snow is likely in the next 12 hours, such as RAIN 3PM 60%"
+    },
+    "rain_ahead_chance": {
+      "type": "integer",
+      "default": 40,
+      "minimum": 10,
+      "maximum": 100,
+      "description": "How likely it must be (percent) before it is shown"
+    },
     "show_clock": {
       "type": "boolean",
       "default": false,
