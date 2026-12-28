@@ -21,6 +21,10 @@ data and, optionally, Yahoo Fantasy). All work on any panel size (art is drawn f
 | [Surf Kid](plugins/surf-kid) | A kid paddles into a wave and surfs it: carves, an air off the lip, a barrel, then a shaka or a wipeout | ![](previews/surf-kid.gif) |
 | [Strike Cam](plugins/strike-cam) | Bowling from inside the ball: down the lane over the arrows, into the pocket in slow motion and through the pins, with splits, gutter balls and spares | ![](previews/strike-cam.gif) |
 | [Race Day](plugins/race-day) | A car race from behind your car: start lights, three laps of corners and overtakes, then the chequered flag, on sunny, sunset and night tracks | ![](previews/race-day.gif) |
+| [Long Jump](plugins/long-jump) | Sprint, hit the board, hang in the air and splash into the sand, then the tape comes out; three tries, with fouls and new bests | ![](previews/long-jump.gif) |
+| [Triple Jump](plugins/triple-jump) | A sprint, then HOP, STEP and JUMP into the sand, each called out as it happens; three tries, with fouls and new bests | ![](previews/triple-jump.gif) |
+| [Discus](plugins/discus-throw) | Wind up, spin across the circle, then ride along with the disc over the distance lines until it lands; three throws, and the odd one in the net | ![](previews/discus-throw.gif) |
+| [Relay Race](plugins/relay-race) | A 4x100 relay with a staggered start, baton hand-offs in the exchange zones, lead changes and a sprint for the tape | ![](previews/relay-race.gif) |
 | [Game Day](plugins/game-day) | Your teams' live NBA/MLB/NFL games: big score (ChuckBuilds' look), then shrunk with scrolling stats; plus your Yahoo fantasy basketball matchup | ![](previews/game-day.gif) |
 | [Sports Hour](plugins/sports-hour) | Runs the sports schedule: only games while one is live, sports scores and headlines for a few minutes each hour, fun plugins the rest of the day. Draws nothing itself | |
 

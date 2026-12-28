@@ -1,0 +1,33 @@
+{
+  "id": "discus-throw",
+  "name": "Discus",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "A pixel-art discus throw: wind up, spin across the circle and follow the disc down the field past the distance lines. Three throws, with the odd one in the net.",
+  "entry_point": "manager.py",
+  "class_name": "DiscusPlugin",
+  "category": "art",
+  "tags": [
+    "animation",
+    "sports",
+    "art",
+    "field",
+    "discus"
+  ],
+  "display_modes": [
+    "discus-throw"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-28",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ],
+  "last_updated": "2026-12-28",
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "relay-race",
+  "name": "Relay Race",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "A pixel-art 4x100 relay: staggered start, four legs with real baton hand-offs, lead changes and a sprint for the tape. Your team's color is up to you.",
+  "entry_point": "manager.py",
+  "class_name": "RelayRacePlugin",
+  "category": "art",
+  "tags": [
+    "animation",
+    "sports",
+    "art",
+    "track",
+    "relay",
+    "running"
+  ],
+  "display_modes": [
+    "relay-race"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-28",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ],
+  "last_updated": "2026-12-28",
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ]
+}

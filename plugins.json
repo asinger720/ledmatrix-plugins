@@ -369,6 +369,95 @@
       "screenshot": "",
       "latest_version": "1.0.0",
       "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "long-jump",
+      "name": "Long Jump",
+      "description": "A pixel-art long jump: sprint down the runway, hit the board, sail over the sand and get measured. Three tries, with fouls and personal bests.",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "sports",
+        "art",
+        "track",
+        "jump"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/long-jump",
+      "last_updated": "2026-12-28",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "triple-jump",
+      "name": "Triple Jump",
+      "description": "A pixel-art triple jump: sprint, then hop, step and jump into the sand, called out on screen. Three tries, with fouls and personal bests.",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "sports",
+        "art",
+        "track",
+        "jump"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/triple-jump",
+      "last_updated": "2026-12-28",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "discus-throw",
+      "name": "Discus",
+      "description": "A pixel-art discus throw: wind up, spin across the circle and follow the disc down the field past the distance lines. Three throws, with the odd one in the net.",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "sports",
+        "art",
+        "field",
+        "discus"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/discus-throw",
+      "last_updated": "2026-12-28",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "relay-race",
+      "name": "Relay Race",
+      "description": "A pixel-art 4x100 relay: staggered start, four legs with real baton hand-offs, lead changes and a sprint for the tape. Your team's color is up to you.",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "sports",
+        "art",
+        "track",
+        "relay",
+        "running"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/relay-race",
+      "last_updated": "2026-12-28",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "2.0.0"
     }
   ]
 }

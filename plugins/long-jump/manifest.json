@@ -1,0 +1,33 @@
+{
+  "id": "long-jump",
+  "name": "Long Jump",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "A pixel-art long jump: sprint down the runway, hit the board, sail over the sand and get measured. Three tries, with fouls and personal bests.",
+  "entry_point": "manager.py",
+  "class_name": "LongJumpPlugin",
+  "category": "art",
+  "tags": [
+    "animation",
+    "sports",
+    "art",
+    "track",
+    "jump"
+  ],
+  "display_modes": [
+    "long-jump"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-28",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ],
+  "last_updated": "2026-12-28",
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ]
+}

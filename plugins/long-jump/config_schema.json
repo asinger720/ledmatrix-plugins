@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Long Jump Configuration",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable or disable this plugin"
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 28,
+      "minimum": 5,
+      "maximum": 600,
+      "description": "Seconds to show it in the rotation (one full round is about 28)"
+    },
+    "speed": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.25,
+      "maximum": 3.0,
+      "description": "Animation speed (1.0 = about 9 seconds per jump)"
+    },
+    "fps": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 60,
+      "description": "Frames per second (lower it on a Pi Zero or older Pi)"
+    },
+    "show_hud": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the scoreboard text"
+    },
+    "jersey_color": {
+      "type": "string",
+      "enum": [
+        "blue",
+        "red",
+        "orange",
+        "green",
+        "yellow",
+        "purple",
+        "white"
+      ],
+      "default": "blue",
+      "description": "The athlete's jersey color"
+    },
+    "units": {
+      "type": "string",
+      "enum": [
+        "feet",
+        "meters"
+      ],
+      "default": "feet",
+      "description": "Show distances in feet and inches or in meters"
+    },
+    "time_of_day": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "day",
+        "night"
+      ],
+      "default": "auto",
+      "description": "auto = day from 7am to 5pm, stadium lights after that"
+    }
+  },
+  "required": [
+    "enabled"
+  ],
+  "additionalProperties": false
+}
