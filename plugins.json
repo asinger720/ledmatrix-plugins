@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12",
+  "last_updated": "2026-12-28",
   "plugins": [
     {
       "id": "astronaut-float",
@@ -346,6 +346,28 @@
       "verified": false,
       "screenshot": "",
       "latest_version": "1.0.1",
+      "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "race-day",
+      "name": "Race Day",
+      "description": "A pixel-art car race seen from behind your car: start lights, three laps of corners and overtakes, then the chequered flag. Sunny, sunset and night tracks.",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "racing",
+        "cars",
+        "sports",
+        "art"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/race-day",
+      "last_updated": "2026-12-28",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
       "ledmatrix_min_version": "2.0.0"
     }
   ]

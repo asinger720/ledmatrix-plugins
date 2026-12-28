@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Race Day Configuration",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable or disable this plugin"
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 35,
+      "minimum": 5,
+      "maximum": 600,
+      "description": "Seconds to show the race in the rotation (one full race is about 35)"
+    },
+    "speed": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.25,
+      "maximum": 3.0,
+      "description": "Animation speed (1.0 = about 35 seconds per race)"
+    },
+    "fps": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 60,
+      "description": "Frames per second (lower it on a Pi Zero or older Pi)"
+    },
+    "show_hud": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show your position, the lap counter and the result"
+    },
+    "car_color": {
+      "type": "string",
+      "enum": [
+        "red",
+        "blue",
+        "orange",
+        "green",
+        "yellow",
+        "purple",
+        "white"
+      ],
+      "default": "red",
+      "description": "Color of your car"
+    },
+    "scenery": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "day",
+        "sunset",
+        "night"
+      ],
+      "default": "auto",
+      "description": "Track to race on (auto = a different one each race)"
+    }
+  },
+  "required": [
+    "enabled"
+  ],
+  "additionalProperties": false
+}
