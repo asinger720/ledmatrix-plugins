@@ -1,0 +1,136 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Lava Name Configuration",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable or disable this plugin"
+    },
+    "name": {
+      "type": "string",
+      "default": "LAVA",
+      "maxLength": 24,
+      "title": "Name",
+      "description": "The name to show. Up to 10 letters looks best; two words can take two lines"
+    },
+    "all_caps": {
+      "type": "boolean",
+      "default": true,
+      "title": "All capitals",
+      "description": "Show the name in capitals (they fill the panel best)"
+    },
+    "style": {
+      "type": "string",
+      "enum": [
+        "inside",
+        "behind",
+        "lamp"
+      ],
+      "default": "inside",
+      "title": "Look",
+      "description": "inside = lava flows inside the letters, behind = solid letters over a panel full of lava, lamp = a small lava lamp beside the name"
+    },
+    "theme": {
+      "type": "string",
+      "enum": [
+        "classic",
+        "ocean",
+        "slime",
+        "galaxy",
+        "sunset",
+        "blue and orange",
+        "rainbow",
+        "surprise",
+        "custom"
+      ],
+      "default": "classic",
+      "title": "Colors",
+      "description": "rainbow drifts through every color, surprise picks a new set each time, custom uses the two colors below"
+    },
+    "custom_lava_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        255,
+        60,
+        0
+      ],
+      "x-widget": "color-picker",
+      "title": "Custom lava color",
+      "description": "Used when Colors is custom"
+    },
+    "custom_liquid_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        40,
+        0,
+        90
+      ],
+      "x-widget": "color-picker",
+      "title": "Custom liquid color",
+      "description": "Used when Colors is custom; darker works best"
+    },
+    "text_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        255,
+        255,
+        255
+      ],
+      "x-widget": "color-picker",
+      "title": "Letter color",
+      "description": "Used only by the behind look"
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 20,
+      "minimum": 5,
+      "maximum": 600,
+      "description": "Seconds to show the name in the rotation"
+    },
+    "lava_amount": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.5,
+      "maximum": 2.0,
+      "title": "Lava amount",
+      "description": "More or fewer blobs (1.0 = normal)"
+    },
+    "speed": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.25,
+      "maximum": 3.0,
+      "description": "Animation speed (1.0 = normal)"
+    },
+    "fps": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 60,
+      "description": "Frames per second (lower it on a Pi Zero or older Pi)"
+    }
+  }
+}

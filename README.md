@@ -29,6 +29,7 @@ data and, optionally, Yahoo Fantasy; Weather Window uses Open-Meteo's free data)
 | [Javelin](plugins/javelin-throw) | Run up, plant and throw, then ride along with the javelin until it sticks in the grass and quivers; three throws, and the odd flat one | ![](previews/javelin-throw.gif) |
 | [Game Day](plugins/game-day) | Your teams' live NBA/MLB/NFL games: big score (ChuckBuilds' look), then shrunk with scrolling stats; plus your Yahoo fantasy basketball matchup | ![](previews/game-day.gif) |
 | [Weather Window](plugins/weather-window) | The weather outside as the background: sun, clouds, rain, snow, fog or lightning by real sunrise and sunset, with the temperature over it | ![](previews/weather-window.gif) |
+| [Lava Name](plugins/lava-name) | Any name in big rounded letters with lava lamp wax rising and sinking inside them; pick the name, colors and look | ![](previews/lava-name.gif) |
 | [Sports Hour](plugins/sports-hour) | Runs the sports schedule: only games while one is live, sports scores and headlines for a few minutes each hour, fun plugins the rest of the day. Draws nothing itself | |
 
 ## Install

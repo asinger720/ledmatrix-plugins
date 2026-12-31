@@ -1,0 +1,34 @@
+{
+  "id": "lava-name",
+  "name": "Lava Name",
+  "version": "1.0.0",
+  "author": "Adam",
+  "description": "Any name in big rounded letters, with lava lamp wax rising and sinking inside them. Pick the name, colors and look in the web UI.",
+  "entry_point": "manager.py",
+  "class_name": "LavaNamePlugin",
+  "category": "art",
+  "tags": [
+    "animation",
+    "art",
+    "name",
+    "lava-lamp",
+    "ambient"
+  ],
+  "display_modes": [
+    "lava-name"
+  ],
+  "update_interval": 3600,
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-30",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "First release."
+    }
+  ],
+  "last_updated": "2026-12-30",
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=2.0.0"
+  ]
+}

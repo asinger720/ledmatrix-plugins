@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28",
+  "last_updated": "2026-12-30",
   "plugins": [
     {
       "id": "astronaut-float",
@@ -523,6 +523,28 @@
       "verified": false,
       "screenshot": "",
       "latest_version": "1.1.0",
+      "ledmatrix_min_version": "2.0.0"
+    },
+    {
+      "id": "lava-name",
+      "name": "Lava Name",
+      "description": "Any name in big rounded letters, with lava lamp wax rising and sinking inside them. Pick the name, colors and look in the web UI.",
+      "author": "Adam",
+      "category": "art",
+      "tags": [
+        "animation",
+        "art",
+        "name",
+        "lava-lamp",
+        "ambient"
+      ],
+      "repo": "https://github.com/asinger720/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/lava-name",
+      "last_updated": "2026-12-30",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
       "ledmatrix_min_version": "2.0.0"
     }
   ]
